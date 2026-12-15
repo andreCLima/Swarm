@@ -1,4 +1,4 @@
-﻿@using ArtificialAnts.Core
+@using ArtificialAnts.Core
 @using Microsoft.AspNetCore.Components
 @using System.Globalization
 @using MudBlazor
@@ -29,7 +29,7 @@
                     var mean = values.Average();
                     var bins = new int[10];
                     foreach (var value in values) bins[Math.Clamp((int)Math.Floor((value-.5)*10),0,9)]++;
-                    <tr><td>G@group.Key</td><td>@values.Length</td><td>@Number(mean)</td>
+                    <tr><td>@($"G{group.Key}")</td><td>@values.Length</td><td>@Number(mean)</td>
                         <td>@Number(values.Average(x=>(x-mean)*(x-mean)))</td>
                         <td><div class="gene-hist">
                         @for (int i=0; i<bins.Length; i++)
@@ -48,7 +48,7 @@
         {
             var profile = ant.Genetics!;
             <hr />
-            <h2>Formiga #@ant.Id · G@profile.Generation</h2>
+            <h2>Formiga #@ant.Id · @($"G{profile.Generation}")</h2>
             <p>@(profile.ParentA is null ? "Fundadora" : $"Progenitores #{profile.ParentA} e #{profile.ParentB}") · @profile.Mutations mutações · @profile.Deliveries entregas</p>
             <div class="gene-list">
                 @foreach (var gene in Enum.GetValues<Trait>())

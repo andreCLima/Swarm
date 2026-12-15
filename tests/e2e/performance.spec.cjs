@@ -29,7 +29,8 @@ test("o painel apresenta curvas e distribuições genéticas", async ({ page, re
     await page.getByLabel("Indicador",{exact:true}).selectOption("GeneticDiversity");
     await expect(page.locator(".plot svg")).toHaveAttribute("aria-label","Diversidade genética");
     await expect(page.locator(".plot polyline").first()).toHaveAttribute("points", /\d,\d.* /);
+    await expect(page.getByRole("cell", {name:"G0", exact:true})).toBeVisible({timeout:3000});
     await page.getByLabel("Formiga",{exact:true}).selectOption("1");
-    await expect(page.getByRole("heading",{name:/Formiga #1 · G/})).toBeVisible();
+    await expect(page.getByRole("heading",{name:/Formiga #1 · G0$/})).toBeVisible();
     await page.screenshot({path:info.outputPath("genetica.png"),fullPage:true});
 });
