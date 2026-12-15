@@ -1,0 +1,251 @@
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.JSInterop
+@implements IAsyncDisposable
+@inject ColonyRunner Runner
+@inject IJSRuntime JS
+
+<header><div class="wrap">
+    <svg width="38" height="38" viewBox="0 0 40 40" fill="#cefa88" aria-hidden="true">
+        <g transform="rotate(35 20 20)">
+            <circle cx="20" cy="10" r="4"/><circle cx="20" cy="19" r="4"/>
+            <ellipse cx="20" cy="30" rx="6" ry="8"/>
+            <path d="M18 8L13 2M22 8L27 2M20 17L11 14L8 8M20 17L29 14L32 8M9 20H31M20 21L10 26L8 32M20 21L30 26L32 32" fill="none" stroke="#cefa88" stroke-width="2" stroke-linecap="round"/>
+        </g>
+    </svg>
+    <strong>Swarm</strong><span>Laboratório de vida artificial</span>
+    <a class="mapsLink" href="/lab.html" data-enhance-nav="false">Experimentos</a>
+    <a class="mapsLink" style="margin-left:0" href="/dashboard" data-enhance-nav="false">Painel científico</a>
+    <a class="mapsLink" style="margin-left:0" href="/history.html" data-enhance-nav="false">Histórico</a>
+    <a class="mapsLink" style="margin-left:0" href="/editor.html" data-enhance-nav="false">Mapas e editor ↗</a>
+</div></header>
+<main class="wrap">
+    <div class="title"><h1>Colônia experimental</h1>
+        <span class="badge @(view.Paused || Extinct ? "off" : "")">@(Extinct ? "Colônia extinta" : view.Paused ? "Pausada" : "Em execução")</span>
+    </div>
+    @if (Runner.Life is { } life)
+    {
+        var frame = view.Frame;
+        var energy = frame.Ants.IsEmpty ? 0 : frame.Ants.Average(a => a.Energy) * 100 / life.MaxEnergy;
+        <div class="stats">
+            <div>Energia média<strong>@(energy.ToString("F0"))%</strong><progress value="@((int)energy)" max="100"></progress></div>
+            <div>Estoque no ninho<strong>@frame.World.Nest.FoodStore</strong></div>
+            <div>Em transporte<strong>@frame.Ants.Count(a => a.CarryingFood)</strong></div>
+            <div>Entregas<strong>@frame.Totals.Delivered</strong></div>
+            <div>Nascimentos<strong>@frame.Totals.Births</strong></div>
+            <div>Mortes<strong>@frame.Totals.Deaths</strong></div>
+        </div>
+    }
+    <div class="layout">
+        <section>
+            <div class="mapbar"><strong>@(view.Frame.World.Map?.Name ?? "Clássico")</strong>
+                <a href="/viewer3d.html" data-enhance-nav="false" style="color:#11654c;font-weight:600;white-space:nowrap;margin-right:8px">Vista 3D</a>
+                <button data-zoom="out" aria-label="Afastar">−</button>
+                <button data-zoom="reset" aria-label="Restaurar câmera">100%</button>
+                <button data-zoom="in" aria-label="Aproximar">+</button>
+            </div>
+            @if (view.Frame.Pheromones is { } heat)
+            {
+                <div class="layers" role="group" aria-label="Mapa de calor">
+                    <b>Feromônios</b>
+                    @foreach (var channel in Channels)
+                    {
+                        <button class="@(layer == channel.Key ? "selected" : "")"
+                            aria-pressed="@(layer == channel.Key ? "true" : "false")"
+                            @onclick="() => layer = channel.Key">
+                            <i style="background:@channel.Color"></i>@channel.Label
+                        </button>
+                    }
+                </div>
+            }
+            <div class="viewport"><canvas id="world" width="1920" height="1120" aria-label="Mapa com @view.Frame.Ants.Length formigas, ninho, fontes de alimento e obstáculos"></canvas></div>
+            @if (view.Frame.Pheromones is { } field)
+            {
+                <div class="trailReadout">
+                    <span>Depósitos <b>@field.Deposits</b></span>
+                    <span>Seguindo agora <b>@field.Following</b></span>
+                    @if (layer != "none")
+                    {
+                        <span>Quantidade no campo <b>@Amount(field)</b></span>
+                    }
+                </div>
+            }
+            <footer>
+                <span><i></i>Formiga</span><span><i></i>Ninho</span>
+                <span><i></i>Alimento</span><span><i></i>Obstáculo</span>
+            </footer>
+        </section>
+        <aside>
+            <h2>Simulação</h2>
+            <button style="width:100%" @onclick="StartScale">EXP-002 · Regras · 500</button>
+            <button style="width:100%" @onclick="StartNeural">EXP-003 · Neural · 500</button>
+            <button style="width:100%" @onclick="StartTransformer">Mini-Transformer · 500</button>
+            <button style="width:100%" @onclick="() => StartPhaseTen(false)">Híbrido · 500</button>
+            <button style="width:100%" @onclick="() => StartPhaseTen(true)">EXP-004 · Colônia mista · 500</button>
+            <div class="row"><b>EXP-005 · Evolução</b></div>
+            <div class="actions">
+                <button @onclick="() => StartEvolution(true)">Seleção</button>
+                <button @onclick="() => StartEvolution(false)">Sorteio</button>
+            </div>
+            @if (view.Frame.Evolution is { } evolution)
+            {
+                <div class="row"><span>Progenitores</span><b>@(view.TournamentSize==1 ? "Sorteio" : $"Torneio de {view.TournamentSize}")</b></div>
+                <div class="row"><span>Geração máxima</span><b>@evolution.Generation</b></div>
+                <div class="row"><span>Mutações</span><b>@evolution.MutationCount</b></div>
+            }
+            @if (Runner.Life != null)
+            {
+                <div class="row"><span>Controle</span><b>@(view.Hybrid ? "Híbrido" : view.Mixed ? "Colônia mista" : view.Transformer ? "Mini-Transformer" : view.Neural ? "Rede neural" : "Regras")</b></div>
+            }
+            <label>Tempo simulado</label>
+            <output>@Clock</output>
+            <div class="row"><span>Tick</span><b>@view.Frame.Tick</b></div>
+            <div class="row"><span>Formigas</span><b>@view.Frame.Ants.Length</b></div>
+            <div class="row"><span>Seed</span><b>@view.Seed</b></div>
+            <div class="row"><span>Último snapshot</span><b>@view.SavedTick</b></div>
+            <button style="width:100%" disabled="@view.Failed" @onclick="() => Change(Runner.Save)">Salvar snapshot</button>
+            @if (view.Failed)
+            {
+                <p role="alert">Gravação interrompida. Consulte o último snapshot no histórico.</p>
+            }
+            <hr/>
+            <label>Velocidade</label>
+            <div class="speeds">
+            @foreach (var speed in new[] { 1, 2, 5, 10 })
+            {
+                <button class="@(speed == view.Speed ? "selected" : "")"
+                    aria-pressed="@(speed == view.Speed ? "true" : "false")"
+                    @onclick="() => Change(() => Runner.SetSpeed(speed))">@(speed)×</button>
+            }
+            </div>
+            <button class="primary" disabled="@Extinct" @onclick="() => Change(Runner.Toggle)">@(Extinct ? "Encerrada" : view.Paused ? "▶  Continuar" : "Ⅱ  Pausar")</button>
+            <div class="actions">
+                <button disabled="@(!view.Paused || Extinct)" @onclick="() => Change(Runner.Step)">+1 tick</button>
+                <button @onclick="() => Change(Runner.Restart)">↺ Reiniciar</button>
+            </div>
+            @if (view.Frame.Pheromones is { } signals)
+            {
+                <div class="sensors">
+                    <div class="row"><span>Sensores de trilha</span><b>@(signals.SensorsEnabled ? "Ligados" : "Desligados")</b></div>
+                    <button @onclick="SwapSensors">@(signals.SensorsEnabled ? "Reiniciar sem sensores" : "Reiniciar com sensores")</button>
+                </div>
+            }
+        </aside>
+    </div>
+    @if (Runner.Life != null)
+    {
+        <p>@(Extinct ? "A população chegou a zero. Reinicie para repetir o cenário." :
+            view.Frame.Pheromones == null ? "IA baseada em regras · As formigas com uma folha verde levam alimento ao ninho." :
+            "Fase 8 · Consulte as decisões, a herança e a distribuição de genes no painel científico.")</p>
+        @if (view.Upper + view.Lower > 0)
+        {
+            <p>Travessias completas · Ponte superior <b>@view.Upper</b> · Ponte inferior <b>@view.Lower</b></p>
+        }
+        <div class="details">
+            <span>Nas fontes <b>@view.Frame.World.Food.Sum(f => f.Quantity)</b></span>
+            <span>Coletado <b>@view.Frame.Totals.Collected</b></span>
+            <span>Consumido <b>@view.Frame.Totals.Consumed</b></span>
+            <span>Perdido <b>@view.Frame.Totals.Lost</b></span>
+            <span>Juvenis <b>@view.Frame.Ants.Count(a => a.Stage == ArtificialAnts.Core.LifeStage.Juvenile)</b></span>
+        </div>
+    }
+    else
+    {
+        <p>Exploração livre · A coleta de alimento está desativada.</p>
+    }
+    <div id="blazor-error-ui" hidden>Conexão interrompida. <a href="/">Reconectar</a></div>
+</main>
+
+@code {
+    private string layer = "all";
+    private static readonly (string Key, string Label, string Color)[] Channels =
+    [
+        ("all", "Todas", "linear-gradient(120deg,#066455,#7942b8,#db3e29)"),
+        ("food", "Alimento", "#008150"), ("nest", "Ninho", "#7942b8"),
+        ("danger", "Perigo", "#db3e29"), ("none", "Ocultar", "#ccd4cf")
+    ];
+
+    private string Amount(ArtificialAnts.Core.PheromoneFrame field) =>
+        (layer switch { "food" => field.Food, "nest" => field.Nest, "danger" => field.Danger,
+            _ => field.Food + field.Nest + field.Danger }).ToString("F1", System.Globalization.CultureInfo.GetCultureInfo("pt-BR"));
+
+    private async Task StartEvolution(bool selection)
+    {
+        var mode = selection ? "torneio de cinco" : "sorteio";
+        if (await JS.InvokeAsync<bool>("confirm", $"Encerrar a execução compartilhada e iniciar EXP-005 com {mode} no mapa atual? Rede neural, 500 fundadoras e seed 123456."))
+            Change(() => Runner.StartEvolution(selection));
+    }
+
+    private async Task StartPhaseTen(bool mixed)
+    {
+        var group = mixed ? "350 por regras, 100 neurais e 50 com Mini-Transformer" : "500 com planejamento e execução neural";
+        if (await JS.InvokeAsync<bool>("confirm", $"Encerrar a execução compartilhada e iniciar {group} no mapa atual com sensores ligados e seed 123456?"))
+            Change(mixed ? Runner.StartMixedExperiment : Runner.StartHybridExperiment);
+    }
+
+    private async Task StartTransformer()
+    {
+        if (await JS.InvokeAsync<bool>("confirm", "Encerrar a execução compartilhada e iniciar o Mini-Transformer no mapa atual com 500 formigas, sensores ligados e seed 123456?"))
+            Change(Runner.StartTransformerExperiment);
+    }
+
+    private async Task StartNeural()
+    {
+        if (await JS.InvokeAsync<bool>("confirm", "Encerrar a execução compartilhada e iniciar a rede treinada no mapa atual com 500 formigas, sensores ligados e seed 123456?"))
+            Change(Runner.StartNeuralExperiment);
+    }
+
+    private async Task StartScale()
+    {
+        if (await JS.InvokeAsync<bool>("confirm", "Iniciar EXP-002 no mapa atual? A execução compartilhada será encerrada. O novo cenário usa 500 formigas, sensores ligados e seed 123456."))
+            Change(Runner.StartScaleExperiment);
+    }
+
+    private async Task SwapSensors()
+    {
+        var enabled = !view.Frame.Pheromones!.SensorsEnabled;
+        if (await JS.InvokeAsync<bool>("confirm", "Reiniciar a execução compartilhada com a mesma seed e trocar a leitura de feromônios?"))
+            Change(() => Runner.RestartWithSensors(enabled));
+    }
+    private ViewState view = default!;
+    private bool Extinct => Runner.Life != null && view.Frame.Ants.IsEmpty;
+    private readonly PeriodicTimer timer = new(TimeSpan.FromMilliseconds(100));
+    private string Clock => $"{view.Frame.ElapsedMs / 3600000:00}:{view.Frame.ElapsedMs / 60000 % 60:00}:{view.Frame.ElapsedMs / 1000 % 60:00}";
+
+    protected override void OnInitialized() => view = Runner.Read();
+
+    private void Change(Action action)
+    {
+        action();
+        view = Runner.Read();
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender) _ = ObserveAsync();
+    }
+
+    private async Task ObserveAsync()
+    {
+        try
+        {
+            ViewState? previous = null;
+            string? previousLayer = null;
+            do
+            {
+                view = Runner.Read();
+                if (view == previous && layer == previousLayer) continue;
+                previous = view;
+                previousLayer = layer;
+                StateHasChanged();
+                await JS.InvokeVoidAsync("drawWorld", view.Frame, layer);
+            } while (await timer.WaitForNextTickAsync());
+        }
+        catch (JSDisconnectedException) { }
+    }
+
+    public ValueTask DisposeAsync()
+    {
+        timer.Dispose();
+        return ValueTask.CompletedTask;
+    }
+}

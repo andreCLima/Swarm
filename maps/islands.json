@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "Arquipélago",
+  "seed": null,
+  "rows": [
+    "gggggg~~~gggggg~~~gggggg",
+    "gggggg~~~gggggg~~~gggggg",
+    "gggggg~~~gggggg~~~gggggg",
+    "gg.gggpppgg.gggpppgggggg",
+    "gggggg~~~gggggg~~~gggggg",
+    "gggggg~~~gggggg~~~gggggg",
+    "~~g~~~~~~~~g~~~~~~~~~g~~",
+    "~~g~~~~~~~~g~~~~~~~~~g~~",
+    "gggggg~~~gggggg~~~gggggg",
+    "gggggg~~~gggggg~~~gggggg",
+    "ggggggpppggggggpppggg.gg",
+    "gggggg~~~gggggg~~~gggggg",
+    "gggggg~~~gggggg~~~gggggg",
+    "gggggg~~~gggggg~~~gggggg"
+  ],
+  "nest": {"x":2,"y":3},
+  "food": [{"cell":{"x":21,"y":10},"quantity":180},{"cell":{"x":11,"y":3},"quantity":180}],
+  "rates": [
+    {"speed":1,"energy":1},
+    {"speed":0.85,"energy":1.2},
+    {"speed":0.7,"energy":1.5},
+    {"speed":0.4,"energy":2.5},
+    {"speed":0.9,"energy":1.1}
+  ]
+}

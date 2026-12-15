@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "Floresta",
+  "seed": null,
+  "rows": [
+    "#g#g...gggg#.#gggg...g#g",
+    "#..#gggg...#gg#...gggg#.",
+    ".ggg#...#ggg...#ggg#..gg",
+    "g#...gg#g...#ggg..#gggg#",
+    "..g##g...gggg.##gggg...g",
+    "ggg...gggg...gggg...gggg",
+    "...gg##...gg.g..##ggg...",
+    "gg.g...g#gg..#gggg.#.ggg",
+    "g#..g#gg...g#gg.#.gggg.#",
+    ".gggg.#.g#gg...gg#g.#.gg",
+    "gg...gg#g#..gggg..#g#gg.",
+    "#.#ggg...gg#g#..gggg..#g",
+    "#gg#..gggg.#.g#gg...gg#g",
+    "...g#gg.#.gggg.#.gg#g..."
+  ],
+  "nest": {"x":2,"y":7},
+  "food": [{"cell":{"x":20,"y":2},"quantity":120},{"cell":{"x":20,"y":11},"quantity":120},{"cell":{"x":12,"y":6},"quantity":120}],
+  "rates": [
+    {"speed":1,"energy":1},
+    {"speed":0.85,"energy":1.2},
+    {"speed":0.7,"energy":1.5},
+    {"speed":0.4,"energy":2.5},
+    {"speed":0.9,"energy":1.1}
+  ]
+}

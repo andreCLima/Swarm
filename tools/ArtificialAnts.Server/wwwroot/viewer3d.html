@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swarm · Colônia 3D</title>
+<link rel="stylesheet" href="/viewer3d.css">
+<script type="module" src="/viewer3d.js"></script>
+</head>
+<body>
+<header>
+<a class="logo" href="/">Swarm<span>3D</span></a>
+<strong id="map">Colônia</strong><span id="status" role="status">Conectando…</span>
+<nav><a href="/">Monitor 2D</a><a href="/history.html">Histórico</a><a href="/dashboard">Painel</a></nav>
+</header>
+<main>
+<canvas id="scene" aria-label="Colônia em 3D. Use as setas para girar, mais e menos para zoom e Home para restaurar." tabindex="0"></canvas>
+<div id="error" role="alert" hidden></div>
+<div class="instruments">
+<div><small>Formigas</small><b id="count">—</b></div>
+<div><small>Com carga</small><b id="loaded">—</b></div>
+<div><small>Entregas</small><b id="delivered">—</b></div>
+<div><small>Tick</small><b id="tick">—</b></div>
+</div>
+<div class="camera">
+<button id="plus" aria-label="Aproximar">+</button>
+<button id="minus" aria-label="Afastar">−</button>
+<button id="top">Topo</button>
+<button id="reset">Início</button>
+</div>
+<div class="hint">Arraste para girar · Shift + arraste para mover · Roda para ampliar</div>
+</main>
+<footer>
+<label>Feromônios <select id="layer">
+<option value="none">Ocultos</option><option value="all">Todos</option>
+<option value="food">Alimento</option><option value="nest">Ninho</option><option value="danger">Perigo</option>
+</select></label>
+<label><input id="paths" type="checkbox">Rastros recentes</label>
+<label title="Células vistas nos quadros recebidos desde a abertura desta visualização"><input id="area" type="checkbox">Área observada</label>
+<button id="freeze">Congelar vista</button>
+</footer>
+<div class="key"><span>● Alimento</span><span>● Ninho</span><span>● Perigo</span><span>● Área observada nesta vista</span><output id="zoom">100%</output></div>
+</body>
+</html>

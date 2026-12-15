@@ -1,0 +1,12 @@
+{
+  "SchemaVersion": 1,
+  "Simulation": {
+    "TickDurationMs": 100,
+    "InitialPopulation": 100,
+    "Seed": 123456
+  },
+  "Colony": {
+    "InitialFood": 1000,
+    "NestCapacity": 1000
+  }
+}

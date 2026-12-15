@@ -1,0 +1,13 @@
+.local/
+node_modules/
+playwright-report/
+test-results/
+**/bin/
+**/obj/
+.vs/
+*.user
+TestResults/
+artifacts/
+*.db
+*.db-shm
+*.db-wal

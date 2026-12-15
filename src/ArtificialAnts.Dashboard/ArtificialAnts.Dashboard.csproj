@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="MudBlazor" Version="9.6.0" />
+    <ProjectReference Include="../ArtificialAnts.Storage/ArtificialAnts.Storage.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,10 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../src/ArtificialAnts.Storage/ArtificialAnts.Storage.csproj" />
+    <ProjectReference Include="../../src/ArtificialAnts.Telemetry/ArtificialAnts.Telemetry.csproj" />
+    <ProjectReference Include="../../src/ArtificialAnts.Simulation/ArtificialAnts.Simulation.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/ArtificialAnts.AI/ArtificialAnts.AI.csproj" />
+  </ItemGroup>
+</Project>

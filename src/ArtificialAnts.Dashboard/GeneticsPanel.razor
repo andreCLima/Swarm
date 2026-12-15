@@ -1,0 +1,70 @@
+﻿@using ArtificialAnts.Core
+@using Microsoft.AspNetCore.Components
+@using System.Globalization
+@using MudBlazor
+
+@if (Frame.Evolution is { } evolution)
+{
+    <MudPaper Class="panel genetics" Elevation="0">
+        <div class="row">
+            <h2>Genética · A · tick @Frame.Tick</h2>
+            <select aria-label="Característica genética" @bind="trait">
+                @foreach (var t in Enum.GetValues<Trait>())
+                {
+                    <option value="@t">@Labels[(int)t]</option>
+                }
+            </select>
+        </div>
+        <p>Geração máxima @evolution.Generation · @evolution.MutationCount mutações acumuladas · @Frame.Ants.Length indivíduos vivos</p>
+        @if (!Frame.Ants.IsEmpty)
+        {
+            var groups = Frame.Ants.GroupBy(a=>a.Genetics!.Generation).OrderBy(g=>g.Key);
+            <div class="gene-scroll">
+            <table>
+                <thead><tr><th>Geração</th><th>Vivos</th><th>Média</th><th>Variância</th><th>Distribuição do gene</th></tr></thead>
+                <tbody>
+                @foreach (var group in groups)
+                {
+                    var values = group.Select(a=>a.Genetics![trait]).ToArray();
+                    var mean = values.Average();
+                    var bins = new int[10];
+                    foreach (var value in values) bins[Math.Clamp((int)Math.Floor((value-.5)*10),0,9)]++;
+                    <tr><td>G@group.Key</td><td>@values.Length</td><td>@Number(mean)</td>
+                        <td>@Number(values.Average(x=>(x-mean)*(x-mean)))</td>
+                        <td><div class="gene-hist">
+                        @for (int i=0; i<bins.Length; i++)
+                        {
+                            var label = $"{Number(.5+i*.1)} a {Number(.6+i*.1)} · {bins[i]} indivíduos";
+                            <span title="@label" aria-label="@label" style="height:@(100*bins[i]/values.Length)%"></span>
+                        }
+                        </div></td></tr>
+                }
+                </tbody>
+            </table>
+            </div>
+            <p>Cada barra mostra a fração da geração em uma faixa de 0,1 entre 0,5 e 1,5. Passe o cursor para ver a contagem.</p>
+        }
+        @foreach (var ant in Frame.Ants.Where(a=>a.Id==Selected))
+        {
+            var profile = ant.Genetics!;
+            <hr />
+            <h2>Formiga #@ant.Id · G@profile.Generation</h2>
+            <p>@(profile.ParentA is null ? "Fundadora" : $"Progenitores #{profile.ParentA} e #{profile.ParentB}") · @profile.Mutations mutações · @profile.Deliveries entregas</p>
+            <div class="gene-list">
+                @foreach (var gene in Enum.GetValues<Trait>())
+                {
+                    <div class="row"><span>@Labels[(int)gene]</span><b>@Number(profile[gene])</b></div>
+                }
+            </div>
+        }
+    </MudPaper>
+}
+
+@code {
+    [Parameter, EditorRequired] public WorldFrame Frame { get; set; } = default!;
+    [Parameter] public long? Selected { get; set; }
+    private Trait trait = Trait.Speed;
+    public static readonly string[] Labels = ["Exploração", "Preferência alimentar", "Sensibilidade à trilha",
+        "Velocidade", "Eficiência energética", "Memória", "Tolerância ao risco", "Sociabilidade", "Persistência", "Alcance"];
+    private static string Number(double n) => n.ToString("0.####", CultureInfo.GetCultureInfo("pt-BR"));
+}

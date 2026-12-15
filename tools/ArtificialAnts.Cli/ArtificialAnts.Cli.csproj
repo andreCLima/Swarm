@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/ArtificialAnts.Core/ArtificialAnts.Core.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="10.0.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ArtificialAnts.Simulation\ArtificialAnts.Simulation.csproj" />
+    <ProjectReference Include="..\ArtificialAnts.Runtime\ArtificialAnts.Runtime.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/ArtificialAnts.Training/ArtificialAnts.Training.csproj" />
+  </ItemGroup>
+</Project>

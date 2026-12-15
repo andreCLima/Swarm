@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "Escassez",
+  "seed": null,
+  "rows": [
+    ".....ssssmmmmmmsssssssss",
+    ".....ssssmmmmmmsssssssss",
+    ".....ssssmmmmmmsssssssss",
+    ".....ssssmmmmmmsssssssss",
+    ".....ssssmmmmmmsssssssss",
+    ".....ssssmmmmmmsssssssss",
+    ".....ssssmmmmmmsssssssss",
+    ".....ssssmmmmmmssssss.ss",
+    ".....ssssmmmmmmsssssssss",
+    ".....ssssmmmmmmsssssssss",
+    ".....ssssmmmmmmsssssssss",
+    ".....ssssmmmmmmsssssssss",
+    ".....ssssmmmmmmsssssssss",
+    ".....ssssmmmmmmsssssssss"
+  ],
+  "nest": {"x":2,"y":7},
+  "food": [{"cell":{"x":21,"y":7},"quantity":35}],
+  "rates": [
+    {"speed":1,"energy":1},
+    {"speed":0.85,"energy":1.2},
+    {"speed":0.7,"energy":1.5},
+    {"speed":0.4,"energy":2.5},
+    {"speed":0.9,"energy":1.1}
+  ]
+}

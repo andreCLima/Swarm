@@ -1,0 +1,30 @@
+{
+  "SchemaVersion": 2,
+  "Simulation": {
+    "TickDurationMs": 100,
+    "InitialPopulation": 100,
+    "Seed": 123456
+  },
+  "Colony": {
+    "InitialFood": 160,
+    "NestCapacity": 140
+  },
+  "Life": {
+    "AdultMs": 12000,
+    "AgedMs": 150000,
+    "AgingRiskPerSecond": 0.012,
+    "BasalCost": 0.12,
+    "BirthCost": 3,
+    "BirthIntervalMs": 3000,
+    "CarryCost": 0.16,
+    "DetectionRange": 98,
+    "FeedBelow": 65,
+    "JuvenileMs": 5000,
+    "MaxEnergy": 100,
+    "MealEnergy": 50,
+    "MoveCost": 0.33,
+    "NestRange": 36,
+    "PickupRange": 24,
+    "StarvationRiskPerSecond": 0.25
+  }
+}

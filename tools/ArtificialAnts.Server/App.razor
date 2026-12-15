@@ -1,0 +1,37 @@
+﻿@page "/"
+@page "/dashboard"
+@inject NavigationManager Navigation
+@using Microsoft.AspNetCore.Components.Web
+@using ArtificialAnts.Dashboard
+@{ var science = new Uri(Navigation.Uri).AbsolutePath.TrimEnd('/') == "/dashboard"; }
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Swarm · @(science ? "Painel científico" : "Colônia experimental")</title>
+    @if (science)
+    {
+        <link rel="stylesheet" href="/_content/MudBlazor/MudBlazor.min.css" />
+        <link rel="stylesheet" href="/dashboard.css" />
+        <script src="/_content/MudBlazor/MudBlazor.min.js"></script>
+    }
+    else
+    {
+        <link rel="stylesheet" href="/app.css" />
+    }
+</head>
+<body>
+    @if (science)
+    {
+        <Science @rendermode="RenderMode.InteractiveServer" />
+    }
+    else
+    {
+        <Monitor @rendermode="RenderMode.InteractiveServer" />
+    }
+    <script src="/terrain.js"></script>
+    <script src="/map.js"></script>
+    <script src="/_framework/blazor.web.js"></script>
+</body>
+</html>

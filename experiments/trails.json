@@ -1,0 +1,44 @@
+﻿{
+  "SchemaVersion": 3,
+  "Simulation": {
+    "TickDurationMs": 100,
+    "InitialPopulation": 100,
+    "Seed": 123456
+  },
+  "Colony": {
+    "InitialFood": 160,
+    "NestCapacity": 140
+  },
+  "Life": {
+    "AdultMs": 12000,
+    "AgedMs": 150000,
+    "AgingRiskPerSecond": 0.012,
+    "BasalCost": 0.12,
+    "BirthCost": 3,
+    "BirthIntervalMs": 3000,
+    "CarryCost": 0.16,
+    "DetectionRange": 98,
+    "FeedBelow": 65,
+    "JuvenileMs": 5000,
+    "MaxEnergy": 100,
+    "MealEnergy": 50,
+    "MoveCost": 0.33,
+    "NestRange": 36,
+    "PickupRange": 24,
+    "StarvationRiskPerSecond": 0.25
+  },
+  "Pheromone": {
+    "CellSize": 20,
+    "DangerAmount": 6,
+    "DepositCost": 0.02,
+    "DiffusionRate": 0.22,
+    "EvaporationRate": 0.045,
+    "FoodPerSecond": 3,
+    "NestPerSecond": 0.3,
+    "SensorAngle": 0.65,
+    "SensorDistance": 22,
+    "SensorsEnabled": true,
+    "Threshold": 0.07,
+    "TurnPerSecond": 2.2
+  }
+}

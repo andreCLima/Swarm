@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <Content Include="../../experiments/exp-005*.json" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../experiments/hybrid.json" Link="hybrid.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../experiments/exp-004.json" Link="exp-004.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../experiments/transformer.json" Link="transformer.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../experiments/exp-003.json" Link="exp-003.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../experiments/exp-002.json" Link="exp-002.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../experiments/trails.json" Link="trails.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../maps/*.json" Link="maps/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../experiments/exp-001.json" Link="exp-001.json" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../../src/ArtificialAnts.Simulation/ArtificialAnts.Simulation.csproj" />
+    <Content Include="../../experiments/foundation.json" Link="foundation.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ArtificialAnts.Runtime\ArtificialAnts.Runtime.csproj" />
+    <ProjectReference Include="..\..\src\ArtificialAnts.Dashboard\ArtificialAnts.Dashboard.csproj" />
+  </ItemGroup>
+</Project>

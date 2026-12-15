@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swarm · Histórico</title>
+<link rel="stylesheet" href="/app.css">
+<style>
+main{padding-bottom:40px}
+.filters,.tabs{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.filters select{flex:1;min-width:0}
+select{width:100%;height:41px;font:inherit;border:1px solid #bdcec4;border-radius:9px;background:white;color:#143c30;padding:0 8px}
+.filters button{flex:none;padding:0 16px}
+.layout{margin:18px 0;grid-template-columns:minmax(0,1fr) 315px}
+aside{display:block}
+aside p{margin:12px 0;line-height:1.5}
+aside h2{display:block;margin-bottom:16px!important}
+aside button{margin:12px 0!important}
+summary{cursor:pointer;color:#315740}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+#slider{width:100%;accent-color:#216d53}
+#message{margin:10px 0;color:#95402c}
+#message:empty{display:none}
+.viewport canvas{max-height:43vh}
+.time{padding:10px 20px;font-size:14px}
+.tables{padding:20px}
+.tabs button{min-width:115px}
+#rows{overflow:auto;max-height:390px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;white-space:nowrap;padding:11px 12px;border-bottom:1px solid #e6eae4}
+th{background:#edf3ea;position:sticky;top:0}
+#note{margin:14px 0}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.filters select{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><strong>Swarm</strong><span>Laboratório de vida artificial</span>
+<a class="mapsLink" href="/">← Simulação</a></div></header>
+<main class="wrap">
+<div class="title"><h1>Histórico de execuções</h1><span class="badge">SQLite</span></div>
+<div class="filters">
+<select id="runs" aria-label="Execução"></select>
+<button id="refresh">Atualizar</button>
+</div>
+<p role="alert" id="message"></p>
+<div class="layout">
+<section>
+<div class="mapbar"><strong id="title">Quadro salvo</strong>
+<button data-zoom="out" aria-label="Afastar">−</button>
+<button data-zoom="reset">100%</button>
+<button data-zoom="in" aria-label="Aproximar">+</button></div>
+<div class="viewport"><canvas id="world" width="960" height="560" aria-label="Estado visual registrado"></canvas></div>
+<div class="time"><input id="slider" type="range" aria-label="Tick do quadro salvo"><span id="frame"></span> <a id="view3d" hidden>Ver em 3D</a></div>
+</section>
+<aside>
+<h2>Retomar execução</h2>
+<label for="snap">Snapshot disponível</label>
+<select id="snap"></select>
+<button class="primary" id="resume" disabled>Retomar em nova execução</button>
+<p>O servidor salva e encerra a execução ativa. A nova começa pausada e preserva o histórico original.</p>
+<p id="meta"></p>
+<details><summary>Configuração e versões</summary><pre id="manifest"></pre></details>
+</aside>
+</div>
+<section class="tables">
+<nav class="tabs" aria-label="Registros">
+<button data-tab="routes">Pontes</button><button data-tab="crossings">Travessias</button>
+<button data-tab="metrics">Métricas</button><button data-tab="events">Eventos</button>
+</nav>
+<p id="note"></p>
+<div id="rows"></div>
+</section>
+</main>
+<script src="/terrain.js"></script>
+<script src="/map.js"></script>
+<script src="/history.js"></script>
+</body></html>

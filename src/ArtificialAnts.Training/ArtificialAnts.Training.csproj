@@ -1,0 +1,6 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../ArtificialAnts.AI/ArtificialAnts.AI.csproj" />
+    <ProjectReference Include="../ArtificialAnts.Core/ArtificialAnts.Core.csproj" />
+  </ItemGroup>
+</Project>

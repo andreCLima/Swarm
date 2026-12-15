@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swarm · Experimentos</title>
+<link rel="stylesheet" href="/lab.css">
+<script defer src="/lab.js"></script>
+</head>
+<body>
+<header><nav><a class="logo" href="/">Swarm</a><span>Laboratório de vida artificial</span>
+<a href="/">Monitor</a><a href="/dashboard">Painel científico</a><a href="/history.html">Histórico</a></nav></header>
+<main>
+<div class="title"><div><h1>Laboratório de experimentos</h1>
+<p>Compare cenários nas mesmas sementes sem reiniciar a colônia do monitor.</p></div>
+<label>Lotes salvos<select id="catalog"><option value="">Nenhum lote</option></select></label></div>
+<div id="error" role="alert" hidden></div>
+<div class="layout">
+<form id="plan">
+<h2>Novo lote</h2>
+<label>Nome do experimento<input id="name" required maxlength="80" value="Comparação de estratégias"></label>
+<div class="pair"><label>Ticks por execução<input id="ticks" type="number" required min="1" max="100000" value="1200"></label>
+<label>Sementes<input id="seeds" required value="123456, 123457, 123458"></label></div>
+<fieldset><legend>Cenários</legend><div id="scenarios"></div></fieldset>
+<fieldset><legend>Mapas</legend><div id="maps"></div></fieldset>
+<p id="estimate"></p>
+<button id="start" type="submit" disabled>Iniciar lote</button>
+</form>
+<section>
+<div class="heading"><h2 id="batchName">Resultados</h2><span id="status">Aguardando lote</span></div>
+<div id="empty"><svg viewBox="0 0 160 90" width="150" aria-hidden="true">
+<path d="M10 80H150" stroke="#b5c9bf" stroke-width="2"/>
+<g fill="#97cd70"><rect x="21" y="44" width="23" height="34" rx="4"/><rect x="86" y="26" width="23" height="52" rx="4"/></g>
+<g fill="#197259"><rect x="48" y="24" width="23" height="54" rx="4"/><rect x="113" y="8" width="23" height="70" rx="4"/></g></svg>
+<h3>Prepare a primeira comparação</h3>
+<p>Escolha os cenários e mapas. Cada combinação será executada uma vez por semente.</p></div>
+<div id="report" hidden>
+<p id="details"></p>
+<progress id="progress" value="0" max="1"></progress>
+<div class="actions">
+<span id="done" role="status"></span>
+<button id="cancel" hidden>Cancelar lote</button>
+<button id="copy">Usar este plano</button>
+</div>
+<p id="warning"></p>
+<div class="heading"><h3>Comparação por mapa</h3>
+<select aria-label="Indicador da comparação" id="metric">
+<option value="delivered">Entregas</option><option value="collected">Coletas</option>
+<option value="energy">Energia gasta</option><option value="area">Área observada (%)</option>
+<option value="survival">Sobrevivência (%)</option></select></div>
+<p>Médias das execuções concluídas em cada grupo.</p>
+<div id="bars"></div>
+<h3>Por semente</h3>
+<div class="table"><table><thead><tr><th>Cenário</th><th>Mapa</th><th>Semente</th><th>Entregas</th><th>Coletas</th><th>Vivas</th><th>Estoque</th><th>Energia gasta</th><th>Área (%)</th><th>Sobrevivência (%)</th><th>Recompensa</th><th>Diversidade genética</th><th>Tempo (s)</th><th>Inferência (ms)</th><th>Quadro</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p>Sobrevivência considera as fundadoras. A área usa os quadros salvos. Recompensa e diversidade são do último tick.</p>
+<div class="downloads"><strong>Exportar</strong><a id="csv">CSV</a><a id="json">JSON</a><a id="md">Relatório Markdown</a></div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

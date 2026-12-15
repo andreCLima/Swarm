@@ -1,0 +1,304 @@
+@using ArtificialAnts.Core
+@using ArtificialAnts.Storage
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.JSInterop
+@using MudBlazor
+@using System.Globalization
+@inject HistoryStore Store
+@inject IJSRuntime JS
+@implements IDisposable
+
+<MudThemeProvider />
+<header><nav><strong>SWARM</strong> Laboratório <a href="/" data-enhance-nav="false">Simulação</a>
+    <a href="/history.html" data-enhance-nav="false">Histórico ↗</a></nav></header>
+<main>
+<div class="row">
+    <h1>Painel científico</h1>
+    <select aria-label="Filtrar mapa" @bind="filter" @bind:after="Reset">
+        <option value="">Todos os mapas</option>
+        @foreach (var map in catalog.DistinctBy(r=>r.Hash))
+        {
+            <option value="@map.Hash">@map.Map</option>
+        }
+    </select>
+</div>
+<div class="runs">
+@for (int i=0;i<ids.Length;i++)
+{
+    int slot=i;
+    <label style="--ink:@ColorsByRun[i]"><b>@("ABCD"[i])</b>
+        <select aria-label="@($"Execução {"ABCD"[i]}")" value="@ids[i]" @onchange="e=>Choose(slot,e.Value?.ToString() ?? string.Empty)">
+            @if (slot>0) { <option value="">Adicionar comparação</option> }
+            @foreach (var item in Filtered)
+            {
+                <option disabled="@(ids.Contains(item.Id) && ids[slot]!=item.Id)" value="@item.Id">
+                    @(item.Brain switch { "Selection-v1"=>"Seleção", "RandomParents-v1"=>"Sorteio", "Mixed-v1"=>"Mista", "Hybrid-v1"=>"Híbrido", "Transformer-v1"=>"Mini-Transformer", "Neural-v1"=>"Neural", "RuleBased-v1"=>"Regras", _=>"Histórico" }) · @item.Population · @item.Map · @item.Seed · @(item.Sensors switch {1=>"com sensores",0=>"sem sensores",_=>"sem campo"}) · @item.Id[..Math.Min(item.Id.Length,7)] · t @item.Last
+                </option>
+            }
+        </select>
+    </label>
+}
+</div>
+@if (catalog.Where(r=>ids.Contains(r.Id)).DistinctBy(r=>(r.Hash,r.Seed,r.Start,r.Population)).Count()>1)
+{
+    <p>Mapas, populações iniciais, sementes ou ticks iniciais diferentes. As curvas usam o tick absoluto de cada execução.</p>
+}
+@if (data[0] is { } a && frame is { } f)
+{
+    var lines = data.Select(d=>d?.Series.GetValueOrDefault(metric) ?? new List<Sample>()).ToArray();
+    var max = lines.SelectMany(l=>l).Max(s=>s.Value) ?? 0;
+    if (max==0) max=1;
+    var end = Math.Max(f.Tick,lines.Max(l=>l.LastOrDefault()?.Tick ?? 0));
+    var start = Math.Min(a.Ticks[0],lines.Min(l=>l.FirstOrDefault()?.Tick ?? long.MaxValue));
+    double X(long t) => 900d*(t-start)/Math.Max(1,end-start);
+    double Y(double v) => 154-150*v/max;
+    <MudPaper Class="panel" Elevation="0">
+        <div class="row">
+            <h2>Evolução da colônia</h2>
+            <select aria-label="Indicador" @bind="metric">
+                @foreach (var m in Metrics) { <option value="@m.Key">@m.Value</option> }
+            </select>
+        </div>
+        <div class="legend">
+            @for (int i=0;i<ids.Length;i++)
+            {
+                if (data[i] is null) continue;
+                var value=lines[i].FindLast(s=>s.Tick==f.Tick)?.Value;
+                <strong style="color:@ColorsByRun[i]">@("ABCD"[i]) · @Format(value)</strong>
+            }
+            <small>no tick @f.Tick · — sem medição válida</small>
+        </div>
+        <div class="plot">
+            <div>@Format(max)<br/>@Format(max/2)<br/>0</div>
+            <svg viewBox="0 0 900 160" preserveAspectRatio="none" role="img" aria-label="@Metrics[metric]">
+                <path d="M0 4H900 M0 79H900 M0 154H900" stroke="#dde4dd" />
+                @for (int i=0;i<ids.Length;i++)
+                {
+                    var points=lines[i].Where(s=>s.Value.HasValue).Select(s=>FormattableString.Invariant($"{X(s.Tick):F2},{Y(s.Value!.Value):F2}")).ToArray();
+                    <polyline points="@string.Join(" ",points)" fill="none" stroke="@ColorsByRun[i]" stroke-width="3" vector-effect="non-scaling-stroke" />
+                    @if (points.Length==1) { <circle transform="translate(@points[0])" r="4" fill="@ColorsByRun[i]" /> }
+                }
+                <path d="@FormattableString.Invariant($"M{X(f.Tick)} 0V160")" stroke="#1c362f" stroke-dasharray="4 4"/>
+            </svg>
+        </div>
+        <div class="axis"><span>@start</span><span>Tick da simulação</span><span>@end</span></div>
+        @if (!lines.Any(l=>l.Any(s=>s.Value.HasValue))) { <p>Sem amostras válidas para este indicador.</p> }
+        <div class="timeline">
+            <b>A · @f.Tick</b>
+            <input type="range" aria-label="Quadro da execução A" min="0" max="@(a.Ticks.Count-1)" value="@index" @oninput="Seek"/>
+            <label><input type="checkbox" @bind="follow" @bind:after="Refresh" /> Acompanhar</label>
+        </div>
+    </MudPaper>
+    <div class="lower">
+    <MudPaper Class="panel" Elevation="0">
+        <div class="row"><h2>Mapa · A</h2>
+            <select aria-label="Camada" @bind="layer" @bind:after="Redraw">
+                <option value="movement">Movimentação</option>
+                <option value="FoodCollected">Coletas</option>
+                <option value="FoodDelivered">Entregas</option>
+                <option value="AntBorn">Nascimentos</option>
+                <option value="AntDied">Mortes</option>
+                <option value="food">Feromônio · alimento</option>
+                <option value="nest">Feromônio · ninho</option>
+                <option value="danger">Feromônio · perigo</option>
+                <option value="none">Sem camada</option>
+            </select>
+        </div>
+        <div class="viewport"><canvas id="world"></canvas></div>
+        <div class="zoom"><button data-zoom="out">−</button><button data-zoom="reset">100%</button><button data-zoom="in">+</button></div>
+        @if (DensityLayer)
+        {
+            <p>Vermelho mais intenso indica maior frequência até o tick selecionado. Grade 40 × 24 sobre todo o mapa, incluindo obstáculos. Eventos estimados pelo quadro seguinte ou anterior, quando disponíveis.</p>
+        }
+        else if (layer!="none" && f.Pheromones is null) { <p>Esta execução não registrou feromônios.</p> }
+    </MudPaper>
+    <MudPaper Class="panel" Elevation="0">
+        <h2>População · @f.Ants.Length</h2>
+        @foreach (var stage in Enum.GetValues<LifeStage>())
+        {
+            var n=f.Ants.Count(t=>t.Stage==stage);
+            <div class="bar">@Stages[(int)stage]<progress value="@n" max="@Math.Max(1,f.Ants.Length)"></progress>@n</div>
+        }
+        <hr/>
+        <div class="row"><h2>Inspeção</h2>
+            <select aria-label="Formiga" @bind="selected" @bind:after="Redraw">
+                <option value="">Escolher ID</option>
+                @foreach (var ant in f.Ants) { <option value="@ant.Id">#@ant.Id</option> }
+            </select>
+        </div>
+        @foreach (var ant in f.Ants.Where(t=>t.Id==selected))
+        {
+            @if (f.Decisions is { } decisions && decisions.FirstOrDefault(d=>d.AntId==ant.Id) is var choice && choice.AntId==ant.Id)
+            {
+                <p><strong>@Metrics["Intent"+choice.Action]</strong>
+                    @if (choice.Plan is { } plan)
+                    {
+                        <span> · Plano desde t @plan.Tick · @Metrics["Intent"+plan.Objective]</span>
+                    }
+                    @if (choice.Controller is { } controller)
+                    {
+                        <span> · @(controller switch { ControllerKind.Rules => "Regras", ControllerKind.Neural => "Neural", _ => "Mini-Transformer" })</span>
+                    }
+                    @if (choice.TargetId is int target) { <span> · Fonte #@target</span> }
+                    @if (f.Events.Any(e=>e.AntId==ant.Id && e.Kind=="PickupRejected")) { <span> · Fonte esgotada na disputa</span> }
+                </p>
+            }
+            @if (f.Rewards is { } rewards)
+            {
+                @foreach (var reward in rewards.Where(r=>r.AntId==ant.Id))
+                {
+                    <p>Recompensa no tick · @Format(reward.Value)</p>
+                }
+            }
+            <p>@Stages[(int)ant.Stage] · @Format(ant.AgeMs/1000d) s · Energia @Format(ant.Energy)</p>
+            <p>X @Format(ant.Position.X) · Y @Format(ant.Position.Y) · @(ant.CarryingFood ? "Com alimento" : "Sem carga")</p>
+        }
+        @if (f.Ants.IsEmpty) { <p>Sem formigas neste quadro. Volte na linha do tempo para inspecionar a colônia.</p> }
+    </MudPaper>
+    </div>
+    <GeneticsPanel Frame="f" Selected="selected" />
+}
+else { <p>Aguardando o primeiro quadro gravado…</p> }
+</main>
+
+@code {
+    private static readonly string[] ColorsByRun = ["#007465","#b54819","#7551b7","#1662af"];
+    private static readonly string[] Stages = ["Juvenil","Jovem","Adulta","Idosa"];
+    private static readonly Dictionary<string,string> Metrics = new()
+    {
+        ["Generation"]="Geração máxima", ["GeneticDiversity"]="Diversidade genética",
+        ["MutationCount"]="Mutações acumuladas",
+        ["HybridInferenceTime"]="Inferência híbrida por lote (ms)",
+        ["MixedInferenceTime"]="Inferência da colônia mista por lote (ms)",
+        ["LLMInferenceTime"]="Inferência do Mini-Transformer por lote (ms)",
+        ["NeuralInferenceTime"]="Inferência por lote (ms)",
+        ["RewardAverage"]="Recompensa média", ["RewardVariance"]="Variância da recompensa",
+        ["IntentExplore"]="Intenção · explorar", ["IntentFollowTrail"]="Intenção · seguir trilha",
+        ["IntentApproachFood"]="Intenção · aproximar do alimento", ["IntentPickupFood"]="Intenção · coletar",
+        ["IntentReturnHome"]="Intenção · retornar ao ninho", ["IntentDropFood"]="Intenção · entregar",
+        ["IntentRest"]="Intenção · repousar", ["PickupRejected"]="Coletas recusadas no tick",
+        ["Population"]="População", ["Births"]="Nascimentos", ["Deaths"]="Mortes",
+        ["FoodCollected"]="Alimentos coletados", ["FoodDelivered"]="Alimentos entregues",
+        ["FoodStored"]="Estoque", ["FoodConsumption"]="Consumo de alimento", ["FoodLost"]="Perdas",
+        ["CollectionEfficiency"]="Entregas por energia", ["EnergyConsumption"]="Energia consumida",
+        ["AverageEnergy"]="Energia média", ["AverageAge"]="Idade média (ms)",
+        ["Area"]="Área observada (%)", ["PheromoneDeposits"]="Depósitos de feromônio",
+        ["PheromoneConcentration"]="Concentração total", ["Following"]="Seguindo trilhas",
+        ["UpperCrossings"]="Travessias superiores", ["LowerCrossings"]="Travessias inferiores"
+    };
+    static Science()
+    {
+        foreach (var trait in Enum.GetValues<Trait>())
+        {
+            var label = GeneticsPanel.Labels[(int)trait];
+            Metrics["TraitMean." + trait] = label + " · média";
+            Metrics["TraitVariance." + trait] = label + " · variância";
+        }
+    }
+
+    private static string Format(double? value) => value?.ToString("0.#####",CultureInfo.GetCultureInfo("pt-BR")) ?? "—";
+    private readonly PeriodicTimer timer = new(TimeSpan.FromSeconds(2));
+    private List<RunSummary> catalog = [];
+    private IEnumerable<RunSummary> Filtered => catalog.Where(r=>filter=="" || r.Hash==filter);
+    private readonly string[] ids = ["","","",""];
+    private readonly Trajectory?[] data = new Trajectory?[4];
+    private string filter="", metric="Population", layer="movement";
+    private bool DensityLayer => layer is not ("none" or "food" or "nest" or "danger");
+    private bool follow=true, dirty;
+    private int index;
+    private long? selected;
+    private WorldFrame? frame;
+
+    protected override void OnInitialized()
+    {
+        catalog=Store.Catalog();
+        Reset();
+    }
+
+    private async Task Watch()
+    {
+        while (await timer.WaitForNextTickAsync())
+        {
+            var next=Store.Catalog();
+            if (catalog.SequenceEqual(next)) continue;
+            catalog=next;
+            if (ids[0]=="") Reset();
+            else Refresh();
+            StateHasChanged();
+        }
+    }
+
+    private void Reset()
+    {
+        Array.Fill(ids,"");
+        var first=Filtered.FirstOrDefault();
+        if (first is { Brain: "Selection-v1" or "RandomParents-v1" })
+            ids[1]=Filtered.FirstOrDefault(r=>r.Hash==first.Hash && r.Seed==first.Seed &&
+                r.Start==first.Start && r.Population==first.Population && r.Sensors==first.Sensors &&
+                r.Brain!=first.Brain && r.Brain is "Selection-v1" or "RandomParents-v1")?.Id ?? "";
+        string[] modes = ["RuleBased-v1", "Neural-v1", "Transformer-v1", "Hybrid-v1"];
+        if (first != null && modes.Contains(first.Brain))
+        {
+            int slot = 1;
+            foreach (var mode in modes.Where(m => m != first.Brain))
+            {
+                var match = Filtered.FirstOrDefault(r => r.Hash == first.Hash && r.Seed == first.Seed &&
+                    r.Start == first.Start && r.Population == first.Population && r.Sensors == first.Sensors &&
+                    r.Brain == mode);
+                if (match != null) ids[slot++] = match.Id;
+            }
+        }
+        if (ids[1]=="" && first is { Sensors: >= 0 })
+            ids[1]=Filtered.FirstOrDefault(r=>r.Hash==first.Hash && r.Seed==first.Seed &&
+                r.Start==first.Start && r.Population==first.Population && r.Brain==first.Brain && r.Sensors==1-first.Sensors)?.Id ?? "";
+        Choose(0,first?.Id ?? "");
+    }
+
+    private void Choose(int slot,string id)
+    {
+        ids[slot]=id;
+        if (slot==0) { follow=true; selected=null; frame=null; }
+        Refresh();
+    }
+
+    private void Refresh()
+    {
+        for (int i=0;i<ids.Length;i++)
+        {
+            if (ids[i]=="") { data[i]=null; continue; }
+            if (data[i]?.Id!=ids[i]) data[i]=new(ids[i]);
+            data[i]!.Update(Store,catalog.First(r=>r.Id==ids[i]).Last);
+        }
+        if (follow && data[0] is { } a && frame?.Tick!=a.Ticks.LastOrDefault(-1L))
+            Load(a.Ticks.Count-1);
+    }
+
+    private void Seek(ChangeEventArgs e)
+    {
+        follow=false;
+        Load(Convert.ToInt32(e.Value));
+    }
+
+    private void Load(int position)
+    {
+        var ticks=data[0]!.Ticks;
+        if (position<0 || position>=ticks.Count) return;
+        index=position;
+        frame=Store.Visual(ids[0],ticks[index]);
+        if (frame?.Ants.Any(t=>t.Id==selected)!=true) selected=null;
+        Redraw();
+    }
+
+    private void Redraw() => dirty=true;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender) _=Watch();
+        if (!dirty || frame==null) return;
+        dirty=false;
+        var visual=DensityLayer ? frame with { Pheromones=data[0]!.Density(frame.Tick,layer) } : frame;
+        await JS.InvokeVoidAsync("drawWorld",visual,DensityLayer ? "danger" : layer,selected);
+    }
+
+    public void Dispose() => timer.Dispose();
+}
