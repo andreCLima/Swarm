@@ -97,7 +97,8 @@ export function terrainMesh(world) {
     };
     if (!world.map) mesh.box(0,0,-4,w,h,4,soil["."],true);
     else world.map.rows.forEach((row,j) => [...row].forEach((tile,i) => {
-        const x = i*40, y = j*40;
+        // Map rows start at the north edge, as in MapDefinition.Center.
+        const x = i*40, y = h-(j+1)*40;
         mesh.box(x,y,-4,40,40,tile==="~" ? 2 : 4,soil[tile],tile!=="~");
         if (tile==="#") rock(x+20,y+20,20);
         if (tile==="~") {
@@ -109,7 +110,7 @@ export function terrainMesh(world) {
     // Deterministic surface details, independent of the simulation's random streams.
     for (let i=1;i<w*h/1150;i++) {
         const x = 6 + (i*293.71)%(w-12), y = 6 + (i*i*79.29)%(h-12);
-        const tile = world.map?.rows[Math.floor(y/40)][Math.floor(x/40)] ?? ".";
+        const tile = world.map?.rows[Math.floor((h-y)/40)][Math.floor(x/40)] ?? ".";
         if ("~#".includes(tile)) continue;
         if (tile==="g" || i%9===0) {
             for (let k=-1;k<=1;k++)

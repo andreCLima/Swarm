@@ -37,7 +37,8 @@ void main() {
     }
     uv=p.xy/size;
     floorTile=motion==2.0 ? 1.0 : 0.0;
-    vec2 plane=turn(angle.x)*(p.xy-size*.5);
+    // World Y points north. The camera's depth axis points towards the viewer.
+    vec2 plane=turn(angle.x)*((p.xy-size*.5)*vec2(1.,-1.));
     float vertical=p.z*cos(angle.y)-plane.y*sin(angle.y);
     float depth=plane.y*cos(angle.y)+p.z*sin(angle.y);
     gl_Position=vec4(vec2(plane.x,vertical)*viewScale+shift,-depth/4096.0,1.);
