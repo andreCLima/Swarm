@@ -1,21 +1,23 @@
-﻿# Arquitetura do Artificial Ant Colony v1.0
+# Arquitetura do Artificial Ant Colony v1.0
 
-**Status** — Fundação implementada na Fase 0. A [especificação v1.0](../ArtificialAntColony-Spec-v1.0.md) define o escopo. A [revisão técnica](REVISAO-TECNICA-V1.0.md) registra lacunas e critérios de validação. Consulte as [decisões adotadas](adr/) e o [README](../README.md) para o estado atual. Os contratos das fases seguintes permanecem propostos.
+**Status** — Fases 0 a 12 implementadas. A [especificação v1.0](../ArtificialAntColony-Spec-v1.0.md) define o escopo. A [revisão técnica](REVISAO-TECNICA-V1.0.md) registra lacunas e critérios de validação. Consulte as [decisões adotadas](adr/) e o [README](../README.md) para o estado atual. A [consolidação](FASE-13.md) registra as verificações. A seção 1 descreve os projetos atuais. As demais seções preservam as propostas iniciais e devem ser lidas junto dos ADRs.
 
 ## 1. Limites dos projetos
 
 Atualização da Fase 1 — O [ADR-010](adr/ADR-010-VisualizacaoWeb2D.md) acrescenta um host local com monitor 2D. A primeira versão usa `SimulationEngine.Step()` e a propriedade `Frame`. Os eventos de `TickResult` entram com a telemetria.
 
-A solução prevista é `swarm/ArtificialAnts.sln`, em C# e .NET 10. Cada seta representa uma referência permitida do projeto consumidor para o projeto utilizado. Os nomes omitem o prefixo `ArtificialAnts.`.
+A solução é `swarm/ArtificialAnts.sln`, em C# e .NET 10. Cada seta representa uma referência permitida do projeto consumidor para o projeto utilizado. Os nomes omitem o prefixo `ArtificialAnts.`.
 
 ```mermaid
 flowchart LR
     Server --> Simulation
-    Server --> Core
+    Server --> Runtime
+    Server --> Dashboard
     Cli --> Simulation
-    Cli --> AI
-    Cli --> Telemetry
-    Cli --> Storage
+    Cli --> Core
+    Cli --> Runtime
+    Runtime --> Storage
+    Runtime --> Telemetry
     Simulation --> Core
     AI --> Core
     Runtime --> AI
@@ -27,8 +29,8 @@ flowchart LR
     Storage --> Core
     Dashboard --> Storage
     Dashboard --> Core
-    Visualization --> Storage
-    Visualization --> Core
+    Web[2D e 3D] -. HTTP .-> Server
+
 ```
 
 | Projeto | Responsabilidade | Limite |
@@ -40,10 +42,12 @@ flowchart LR
 | Telemetry | Agrega eventos e calcula métricas | Entrega lotes por uma interface do Core |
 | Storage | Implementa escrita e consultas em SQLite | Isola transações, versões e migrações |
 | Dashboard | Blazor Server e MudBlazor para análise e acompanhamento | Consulta projeções somente leitura |
-| Visualization | Exibe quadros salvos ou publicados | Sem execução de ticks |
+| Runtime | Monta o motor, registra execuções e mede desempenho | Compartilhado entre CLI e servidor |
+| Server | Hospeda Blazor, APIs e laboratório | Publica quadros e controla a execução |
+| Server/wwwroot | Exibe quadros salvos ou publicados | Sem execução de ticks |
 | Cli | Monta dependências, valida entradas e conduz a execução | Sem regras científicas |
 
-A CLI fica em `tools/`, os demais projetos em `src/` e os testes em `tests/`. A CLI injeta o escritor de Storage em Telemetry. O painel e o visualizador montam apenas os leitores. O grafo descreve o destino da v1.0. Criar componentes de cada fase quando houver comportamento a implementar.
+CLI, Runtime e Server ficam em `tools/`, os demais projetos em `src/` e os testes em `tests/`. As vistas compartilham as coordenadas do motor. O [ADR-015](adr/ADR-015-Desempenho.md) descreve os contadores de desempenho.
 
 ## 2. Configuração e identidade
 

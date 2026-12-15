@@ -1,5 +1,7 @@
 # Revisão técnica do Artificial Ant Colony v1.0
 
+> Revisão inicial. Consulte a [auditoria da implementação](FASE-13.md) para o estado atual.
+
 Esta revisão acompanha a [especificação original](../ArtificialAntColony-Spec-v1.0.md). As referências numéricas apontam para seções dela. As soluções abaixo são propostas para implementação, detalhadas no [desenho da arquitetura](ARCHITECTURE-V1.0.md).
 
 ## Parecer

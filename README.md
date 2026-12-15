@@ -1,8 +1,12 @@
 # Artificial Ant Colony
 
-Laboratório de vida artificial em C# e .NET 10 para estudar comportamento coletivo. A Fase 5 adiciona um [painel científico](http://127.0.0.1:5180/dashboard) para comparar até quatro execuções registradas no SQLite.
+Laboratório de vida artificial em C# e .NET 10 para estudar comportamento coletivo. O projeto inclui um [painel científico](http://127.0.0.1:5180/dashboard) para comparar até quatro execuções registradas no SQLite.
 
 Consulte o [guia do painel](docs/FASE-05.md) para interpretar as curvas, os mapas de calor e os dados individuais.
+
+## Consolidação da v1.0
+
+Consulte a [auditoria dos 22 critérios e os resultados de escala](docs/FASE-13.md). O monitor mostra o custo médio do tick, CPU e memória do servidor e a utilização da GPU do sistema quando disponível. As vistas 2D e 3D medem os quadros desenhados na própria aba.
 
 ## Fase 12 — Laboratório de experimentos
 

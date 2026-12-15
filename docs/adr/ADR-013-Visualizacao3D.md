@@ -4,6 +4,8 @@
 
 Aceita na Fase 11.
 
+Na consolidação, a malha passa a converter as linhas do mapa, numeradas a partir do norte, para as coordenadas do motor, onde Y cresce para o norte. A câmera projeta o norte no topo da vista superior. O teste `orientation.spec.cjs` usa terreno assimétrico para detectar inversões.
+
 ## Contexto
 
 O monitor e o histórico já fornecem quadros completos. A seção 21 pede suporte a 500 agentes, redução de detalhes à distância e atualização visual independente do tempo científico.

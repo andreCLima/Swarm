@@ -2,17 +2,18 @@
 
 ## Escopo e estrutura
 
-Leia a [especificação](ArtificialAntColony-Spec-v1.0.md), a [arquitetura](docs/ARCHITECTURE-V1.0.md) e as decisões em `docs/adr/` antes de alterar código. Identifique a fase autorizada na seção 37 da especificação e preserve os contratos públicos. A Fase 0 cobre a fundação. Reserve a simulação 2D para a Fase 1 e o motor gráfico para a Fase 11.
+Leia a [especificação](ArtificialAntColony-Spec-v1.0.md), a [arquitetura](docs/ARCHITECTURE-V1.0.md) e as decisões em `docs/adr/` antes de alterar código. Identifique a fase autorizada na seção 37 da especificação e preserve os contratos públicos. As fases 0 a 12 têm implementação. Consulte a auditoria complementar em `docs/FASE-13.md`.
 
-Mantenha as regras e os tipos em `src/ArtificialAnts.Core/`. A entrada pela linha de comando e os logs ficam em `tools/ArtificialAnts.Cli/`. Coloque configurações reproduzíveis em `experiments/` e testes em `tests/ArtificialAnts.Core.Tests/`.
+Mantenha as regras e os tipos em `src/ArtificialAnts.Core/`. A entrada pela linha de comando e os logs ficam em `tools/ArtificialAnts.Cli/`. Coloque configurações reproduzíveis em `experiments/` e testes em `tests/`. O runtime compartilhado e o servidor ficam em `tools/`.
 
 ## Compilação e testes
 
-Execute na raiz de `swarm/` com o SDK .NET 10.
+Execute na raiz de `swarm/` com SDK compatível com net10.0, runtime .NET 10 e Node.js 24.
 
 - `dotnet build ArtificialAnts.sln` restaura e compila a solução.
 - `dotnet test ArtificialAnts.sln --no-build` executa a suíte xUnit após a compilação.
 - `dotnet run --project tools/ArtificialAnts.Cli -- validate experiments/foundation.json` verifica o exemplo e informa o hash.
+- Para os testes web, use `npm.cmd install`, `npm.cmd test`, `dotnet build ArtificialAnts.sln -c Release` e `npm.cmd run test:e2e`. Veja as opções de navegador no README.
 
 ## Convenções de código
 
