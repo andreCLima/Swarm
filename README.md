@@ -6,6 +6,16 @@ Laboratório de vida artificial em C# e .NET 10 para estudar comportamento colet
 
 Consulte o [guia do painel](docs/FASE-05.md) para interpretar as curvas, os mapas de calor e os dados individuais.
 
+## v1.1 — Competição entre dois ninhos
+
+Abra **Competição** no monitor ou [entre na arena](http://127.0.0.1:5180/arena.html) na porta padrão. O [guia ilustrativo das regras](tools/ArtificialAnts.Server/wwwroot/manual/competicao.html) também abre pelo botão **Como jogar**. A arena começa pausada. Clique em **Iniciar** abaixo do mapa para jogar com as opções iniciais. Para mudar o plano, clique em **Iniciar nova competição** no formulário.
+
+- Na **Clareira**, os ninhos têm acesso direto às fontes. Em **Passagens**, há duas barreiras com duas aberturas cada. Cada lado começa com 500 formigas.
+- Use **Trocar os lados na volta** para comparar estratégias nas duas posições. As cores identificam os ninhos. O placar de cada partida pertence às cores, e a classificação acompanha as estratégias.
+- Em **Campeonato de IA**, cada uma das quatro estratégias enfrenta as outras três nos dois lados. Baixe o JSON antes de trocar de competição ou fechar o servidor. O modo individual conserva seu próprio histórico.
+
+Consulte o [ADR 016](docs/adr/ADR-016-Competicao.md) para as regras de distribuição, a separação dos estados e as limitações. A arena cobre a competição das fases 14 a 20. Predadores e regeneração de recursos permanecem no roteiro futuro.
+
 ## Consolidação da v1.0
 
 Consulte a [auditoria dos 22 critérios e os resultados de escala](docs/FASE-13.md). O monitor mostra o custo médio do tick, CPU e memória do servidor e a utilização da GPU do sistema quando disponível. As vistas 2D e 3D medem os quadros desenhados na própria aba.

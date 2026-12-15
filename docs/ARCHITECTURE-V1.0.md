@@ -2,6 +2,8 @@
 
 **Status** — Fases 0 a 12 implementadas. A [especificação v1.0](../ArtificialAntColony-Spec-v1.0.md) define o escopo. A [revisão técnica](REVISAO-TECNICA-V1.0.md) registra lacunas e critérios de validação. Consulte as [decisões adotadas](adr/) e o [README](../README.md) para o estado atual. A [consolidação](FASE-13.md) registra as verificações. A seção 1 descreve os projetos atuais. As demais seções preservam as propostas iniciais e devem ser lidas junto dos ADRs.
 
+A extensão da v1.1 usa o serviço Arena, o coordenador Competition no Runtime e ColonyMatch na simulação. O [ADR-016](adr/ADR-016-Competicao.md) registra o protocolo de coleta conjunta.
+
 ## 1. Limites dos projetos
 
 Atualização da Fase 1 — O [ADR-010](adr/ADR-010-VisualizacaoWeb2D.md) acrescenta um host local com monitor 2D. A primeira versão usa `SimulationEngine.Step()` e a propriedade `Frame`. Os eventos de `TickResult` entram com a telemetria.
