@@ -1,4 +1,4 @@
-﻿using ArtificialAnts.Core;
+using ArtificialAnts.Core;
 
 namespace ArtificialAnts.Simulation;
 
@@ -29,6 +29,13 @@ public sealed partial class SimulationEngine
 
     private double ExploreHeading(WorldFrame frame, Ant ant, double seconds, TrailReadings? trail)
     {
+        // Only redirect free exploration. Food, return trips and trail following take priority.
+        if (trail == null && rivals != null)
+        {
+            var ahead = Offset(ant.Position, ant.Rotation, MapDefinition.Size / 2);
+            if (rivals.Contains(Patch(ahead)) && Patch(ahead) != Patch(ant.Position))
+                return ant.Rotation + Math.PI;
+        }
         var freeTurn = (2 * Unit(frame.Tick, ant.Id, 3) - 1) * motion.TurnPerSecond * seconds;
         if (ant.Genetics is { } genes) freeTurn *= genes[Trait.Exploration];
         if (trail is not { } signal || config.Pheromone is not { } p)

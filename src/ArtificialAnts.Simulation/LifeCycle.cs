@@ -76,25 +76,46 @@ public sealed partial class SimulationEngine
 
     private WorldFrame AdvanceLife(WorldFrame before, long next, LifeConfig life)
     {
-        var elapsed = ElapsedMs(next, duration);
+        var pending = PrepareLife(before, next, life);
+        var food = before.World.Food.ToBuilder();
+        Resolve(food, pending.Requests);
+        return CompleteLife(pending, food.ToImmutable());
+    }
+
+    // Both colonies observe the same sources before any request is granted.
+    private sealed record Pending(WorldFrame Before, long Next, LifeConfig Life, int Stock,
+        ColonyTotals Totals, Ant[] Ants, Intent[] Decisions, ImmutableArray<LifeEvent>.Builder Events,
+        List<Claim> Requests);
+
+    private sealed record Claim(int Source, int Index, ulong Key, long Id)
+    {
+        public bool Granted { get; set; }
+    }
+
+    private static void Resolve(ImmutableArray<FoodSource>.Builder food, IEnumerable<Claim> requests)
+    {
+        foreach (var request in requests.OrderBy(r => r.Source).ThenBy(r => r.Key).ThenBy(r => r.Id))
+        {
+            var source = food[request.Source];
+            if (source.Quantity == 0) continue;
+            food[request.Source] = source with { Quantity = source.Quantity - 1 };
+            request.Granted = true;
+        }
+    }
+
+    private Pending PrepareLife(WorldFrame before, long next, LifeConfig life)
+    {
         following = 0;
         var nest = before.World.Nest;
         var stock = nest.FoodStore;
         var totals = before.Totals;
-        var evolution = before.Evolution;
-        var food = before.World.Food.ToBuilder();
+        var food = before.World.Food;
         var ants = before.Ants.ToArray();
         var sensors = new SensorFrame[ants.Length];
         var plans = config.Hybrid == null ? null : before.Decisions?.ToDictionary(d => d.AntId, d => d.Plan);
         var targets = new int[ants.Length];
-        var requests = new List<(int Source, int Index, ulong Key)>();
+        var requests = new List<Claim>();
         var events = ImmutableArray.CreateBuilder<LifeEvent>();
-        bool Deposit(Ant ant, TrailKind kind, double amount)
-        {
-            if (field == null || !field.Deposit(kind, ant.Position, amount)) return false;
-            events.Add(new LifeEvent(next, ant.Id, "PheromoneDeposited") { Channel = kind });
-            return true;
-        }
 
         for (int i = 0; i < ants.Length; i++)
         {
@@ -106,7 +127,7 @@ public sealed partial class SimulationEngine
             double range = life.DetectionRange;
             if (a.Genetics is { } genes)
                 range = Math.Clamp(range * genes[Trait.FoodPreference], life.PickupRange, life.DetectionRange);
-            for (int j = 0; searching && j < food.Count; j++)
+            for (int j = 0; searching && j < food.Length; j++)
             {
                 if (food[j].Quantity == 0) continue;
                 var distance = Distance(a.Position, food[j].Position);
@@ -155,7 +176,7 @@ public sealed partial class SimulationEngine
                     ants[i] = Move(before, a, ReturnTarget(before.World, a));
                     break;
                 case ActionKind.PickupFood when validTarget && range <= life.PickupRange:
-                    requests.Add((nearest, i, random.Draw(RandomStream.FoodRandom, before.Tick, a.Id, 1, 0)));
+                    requests.Add(new(nearest, i, random.Draw(RandomStream.FoodRandom, before.Tick, a.Id, 1, 0), a.Id));
                     break;
                 case ActionKind.ApproachFood when validTarget:
                     ants[i] = Move(before, a, food[nearest].Position);
@@ -171,21 +192,34 @@ public sealed partial class SimulationEngine
             }
         }
 
-        foreach (var request in requests.OrderBy(r => r.Source).ThenBy(r => r.Key).ThenBy(r => ants[r.Index].Id))
+        return new(before, next, life, stock, totals, ants, decisions, events, requests);
+    }
+
+    private WorldFrame CompleteLife(Pending step, ImmutableArray<FoodSource> food)
+    {
+        var (before, next, life, stock, totals, ants, decisions, events, requests) = step;
+        var elapsed = ElapsedMs(next, duration);
+        var evolution = before.Evolution;
+        var nest = before.World.Nest;
+        foreach (var request in requests.OrderBy(r => r.Source).ThenBy(r => r.Key).ThenBy(r => r.Id))
         {
-            var source = food[request.Source];
-            if (source.Quantity == 0)
+            if (!request.Granted)
             {
                 events.Add(new(next, ants[request.Index].Id, "PickupRejected"));
                 continue;
             }
-            food[request.Source] = source with { Quantity = source.Quantity - 1 };
             var a = ants[request.Index];
             ants[request.Index] = a with { CarryingFood = true };
             totals = totals with { Collected = totals.Collected + 1 };
             events.Add(new(next, a.Id, "FoodCollected"));
         }
 
+        bool Deposit(Ant ant, TrailKind kind, double amount)
+        {
+            if (field == null || !field.Deposit(kind, ant.Position, amount)) return false;
+            events.Add(new LifeEvent(next, ant.Id, "PheromoneDeposited") { Channel = kind });
+            return true;
+        }
         var living = ImmutableArray.CreateBuilder<Ant>();
         for (int i = 0; i < ants.Length; i++)
         {
@@ -268,7 +302,7 @@ public sealed partial class SimulationEngine
                 events.Add(new LifeEvent(next, 0, "GenerationFinished") { Detail = g.ToString() });
         }
 
-        var world = before.World with { Food = food.ToImmutable(), Nest = nest with { FoodStore = stock } };
+        var world = before.World with { Food = food, Nest = nest with { FoodStore = stock } };
         field?.Advance();
         return new(next, elapsed, world, living.ToImmutable())
         {
