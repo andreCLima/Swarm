@@ -1,0 +1,44 @@
+*{box-sizing:border-box}
+body{background:#f1f5ee;color:#193c34;margin:0;font:18px/1.5 "Segoe UI",Arial,sans-serif}
+main,nav{max-width:960px;margin:auto;padding:16px}
+nav,header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a{color:#11644b;font-weight:600}
+nav[aria-label="Sumário"]{justify-content:flex-start;padding:0 0 20px;gap:12px 24px}
+h1{margin:0 0 18px;font-size:2em}
+section{background:white;padding:4%;margin-bottom:24px;border-radius:16px}
+header{background:#103a30;color:white;padding:12px 18px;border-radius:9px;font-size:.9em}
+header span{color:#d5fa91}
+.tag{font-weight:bold;color:#197354;letter-spacing:1.4px;text-transform:uppercase;font-size:.84em;margin-top:22px}
+h2,h3{line-height:1.14;color:#103a30}
+h2{font-size:2em;margin:6px 0 14px}
+h3{font-size:1.2em;margin:18px 0 7px}
+p,ol,ul{margin:6px 0 12px}
+.lead{font-size:1.1em}
+.pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px}
+figure{margin:12px 0;text-align:center}
+img{display:block;width:100%;border:1px solid #dbe6df;border-radius:9px;margin:auto;object-fit:contain}
+figcaption,.note{font-size:.88em;color:#49645d;margin-top:6px}
+ol,ul{padding-left:1.45em}
+li{padding-left:4px;margin-bottom:9px}
+li::marker,dt{font-weight:bold;color:#11664a}
+dl{display:grid;grid-template-columns:1fr 3fr}
+dt,dd{margin:0;border-top:1px solid #ccdcd4;padding:11px 6px}
+aside{background:#eff8dc;border-left:5px solid #83aa36;padding:14px 18px;margin:18px 0;border-radius:4px}
+aside>b:first-child{display:block;margin-bottom:4px}
+pre{background:#edf4ee;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.94em}
+@media screen and (max-width:720px){
+    .pair,dl{display:block}
+    dd{padding-top:0;border:0}
+    body{font-size:16px}
+    h1,h2{font-size:1.6em}
+}
+@page{size:A4;margin:14mm 16mm}
+@media print{
+    body{background:white;font:11.5pt/1.4 Arial,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    nav,h1{display:none}
+    section,main{padding:0;margin:0}
+    section+section{break-before:page}
+    img{max-height:128mm}
+    img.wide{width:auto;max-width:100%;max-height:88mm}
+    #experimentos .pair{grid-template-columns:1.2fr 1fr}
+}

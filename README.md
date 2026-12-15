@@ -1,5 +1,7 @@
 # Artificial Ant Colony
 
+**Primeira visita?** Abra o [manual ilustrado em PDF](tools/ArtificialAnts.Server/wwwroot/manual/Swarm-v1.pdf) ou clique em **Manual** no monitor. A [versão para navegador](http://127.0.0.1:5180/manual/index.html) usa a porta padrão do projeto.
+
 Laboratório de vida artificial em C# e .NET 10 para estudar comportamento coletivo. O projeto inclui um [painel científico](http://127.0.0.1:5180/dashboard) para comparar até quatro execuções registradas no SQLite.
 
 Consulte o [guia do painel](docs/FASE-05.md) para interpretar as curvas, os mapas de calor e os dados individuais.
@@ -28,7 +30,7 @@ No Windows, se o Chromium do Playwright estiver ausente, a configuração usa o 
 
 O Playwright inicia o servidor compilado em Release na máquina local, em porta dinâmica, com o cenário híbrido de 500 formigas e SQLite em memória. O servidor encerra junto com os testes. A suíte verifica a API, o monitor 2D, a câmera e as camadas 3D e a abertura de um quadro pelo histórico. Recompile após alterar o código .NET.
 
-As capturas ficam em `test-results/` até a próxima execução. Em caso de falha, abra o arquivo de rastreamento com `npx playwright show-trace caminho/trace.zip`. Veja exemplos do [monitor 2D](docs/playwright-2d.png) e da [vista 3D](docs/playwright-3d.png) capturados no Edge.
+As capturas ficam em `test-results/` até a próxima execução. Em caso de falha, abra o arquivo de rastreamento com `npx playwright show-trace caminho/trace.zip`. Veja exemplos do [monitor 2D](tools/ArtificialAnts.Server/wwwroot/manual/playwright-2d.png) e da [vista 3D](tools/ArtificialAnts.Server/wwwroot/manual/playwright-3d.png) capturados no Edge.
 
 ## Fase 11 — Visualização 3D
 

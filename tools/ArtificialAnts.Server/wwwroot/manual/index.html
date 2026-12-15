@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swarm • Manual da colônia de formigas • v1.0</title>
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<nav aria-label="Manual"><a href="/">Monitor 2D</a><a href="Swarm-v1.pdf" download>Baixar PDF</a></nav>
+<main>
+<h1>Manual da colônia de formigas</h1>
+<nav aria-label="Sumário"><a href="#inicio">1. Primeiros passos</a>
+<a href="#mapa">2. Mapa e vista 3D</a>
+<a href="#escolhas">3. Cenários</a>
+<a href="#historico">4. Mapas e histórico</a>
+<a href="#experimentos">5. Experimentos</a>
+<a href="#painel">6. Painel científico</a>
+<a href="#ajuda">7. Ajuda rápida</a></nav>
+<section id="inicio">
+<header><strong>SWARM &nbsp; / &nbsp; Manual da colônia de formigas</strong><span>v1.0 &nbsp; • &nbsp; 1 / 7</span></header>
+<div class="tag">01 &nbsp; Primeiros passos</div>
+<h2>Acompanhe uma formiga</h2>
+<p class="lead">No Swarm, você observa uma colônia virtual. As formigas procuram comida, deixam pistas pelo caminho e voltam ao ninho. Você escolhe as condições e acompanha o que acontece.</p>
+<div class="pair"><figure><img src="playwright-2d.png" alt="Monitor com o mapa à esquerda e os controles de simulação à direita"><figcaption>O mapa mostra a colônia. Na lateral ficam os controles.</figcaption></figure>
+<div><h3>Experimente agora</h3>
+<ol><li>Abra o monitor <b>Colônia experimental</b>. Se aparecer <b>Continuar</b>, clique para começar.</li>
+<li>Em <b>Velocidade</b>, escolha <b>1×</b>. Clique em <b>Ocultar</b> para tirar as cores das trilhas.</li>
+<li>Procure uma formiga com uma folha verde. Ela está carregando comida. Use <b>+</b> para aproximar e arraste o mapa para segui-la.</li>
+<li>Clique em <b>Pausar</b>. Depois, aperte <b>+1 tick</b> algumas vezes. Observe como a formiga muda de posição.</li></ol></div></div>
+<h3>O que é um tick?</h3>
+<p>É um passo do relógio da colônia. Nos cenários do laboratório, dez passos equivalem a um segundo dentro da simulação. Aumentar a velocidade faz mais passos acontecerem de uma vez.</p>
+<aside><b>Antes de mudar de cenário</b>Se quiser voltar a este momento, clique em <b>Salvar snapshot</b>. É como marcar uma página para retomar a leitura depois. Veja como voltar na página 4.</aside>
+</section>
+<section id="mapa">
+<header><strong>SWARM &nbsp; / &nbsp; Manual da colônia de formigas</strong><span>v1.0 &nbsp; • &nbsp; 2 / 7</span></header>
+<div class="tag">02 &nbsp; Mapa e vista 3D</div>
+<h2>Leia as pistas no caminho</h2>
+<p class="lead">As formigas deixam sinais chamados <b>feromônios</b>. Imagine uma trilha de cheiro que outras formigas podem perceber. As cores tornam essas pistas visíveis.</p>
+<figure><img class="wide" src="playwright-3d.png" alt="Vista inclinada da colônia com ninho central e caminhos entre pedras e alimentos"><figcaption>Na vista 3D, as folhas indicam carga. As fontes de comida diminuem até se esgotarem.</figcaption></figure>
+<h3>Escolha o que quer ver</h3>
+<p><b>Alimento</b> mostra o sinal verde. <b>Ninho</b> mostra o violeta. <b>Perigo</b> mostra o vermelho. Quando todos estão ligados, aparece o sinal mais forte de cada lugar. Ocultar as cores mantém a capacidade das formigas de perceber as trilhas.</p>
+<h3>Explore a Vista 3D</h3>
+<ul><li>Arraste para girar. Para mover a câmera de lado, segure <b>Shift</b> enquanto arrasta. Use a roda do mouse para aproximar ou afastar.</li>
+<li><b>Topo</b> alinha a imagem ao mapa 2D. <b>Início</b> recupera o ângulo inicial.</li>
+<li><b>Rastros recentes</b> mostra por onde as formigas acabaram de passar. <b>Área observada</b> pinta de azul os locais vistos desde que você abriu a cena.</li></ul>
+<aside><b>Quer parar para olhar?</b><b>Congelar vista</b> segura a imagem só nesta aba. Para parar a colônia em todas as abas, volte ao monitor 2D e clique em <b>Pausar</b>.</aside>
+</section>
+<section id="escolhas">
+<header><strong>SWARM &nbsp; / &nbsp; Manual da colônia de formigas</strong><span>v1.0 &nbsp; • &nbsp; 3 / 7</span></header>
+<div class="tag">03 &nbsp; Cenários</div>
+<h2>Como as formigas decidem?</h2>
+<p class="lead">Um cenário é um conjunto de condições para a colônia. Para começar, escolha <b>EXP-002 · Regras · 500</b>. O número 500 indica quantas formigas participam no início.</p>
+<h3>Encontre a opção que combina com sua pergunta</h3>
+<dl>
+<dt>Regras</dt><dd>As formigas seguem instruções definidas no programa. Observe o que fazem ao encontrar comida.</dd>
+<dt>Neural</dt><dd>Um programa treinado com exemplos escolhe a próxima ação. Veja se a colônia entrega mais comida no mesmo intervalo.</dd>
+<dt>Mini-Transformer</dt><dd>Outro modelo treinado ajuda a escolher um plano. Acompanhe os caminhos que surgem no mapa.</dd>
+<dt>Híbrido</dt><dd>Combina os dois modelos anteriores. Um sugere o plano e o outro escolhe o próximo movimento.</dd>
+<dt>Colônia mista</dt><dd>Três grupos dividem o mesmo mapa. São 350 formigas com regras, 100 com rede neural e 50 com Mini-Transformer.</dd>
+<dt>EXP-005</dt><dd>As filhas herdam características dos pais. Em <b>Seleção</b>, o programa compara candidatos. Em <b>Sorteio</b>, a escolha é ao acaso. Veja as gerações no painel da página 6.</dd>
+</dl>
+<h3>As trilhas fazem diferença?</h3>
+<p>Use o cenário de regras. Anote as entregas em um momento escolhido e salve um snapshot. Se aparecer <b>Reiniciar sem sensores</b>, clique para repetir a experiência. As formigas ainda deixam sinais, mas deixam de segui-los. Compare as entregas no mesmo tick pelo painel científico.</p>
+<aside><b>Mudar de cenário inicia outra colônia.</b>As abas abertas no mesmo servidor compartilham a simulação. Avise quem mais estiver acompanhando antes de reiniciar.</aside>
+</section>
+<section id="historico">
+<header><strong>SWARM &nbsp; / &nbsp; Manual da colônia de formigas</strong><span>v1.0 &nbsp; • &nbsp; 4 / 7</span></header>
+<div class="tag">04 &nbsp; Mapas e histórico</div>
+<h2>Crie um caminho e volte a ele</h2>
+<p class="lead">Experimente colocar comida do outro lado de uma parede com uma abertura. Será que o grupo encontra a passagem?</p>
+<h3>Desenhe seu primeiro mapa</h3>
+<ol><li>Abra <b>Mapas e editor</b>. Clique em <b>Novo</b> e dê um nome ao mapa, como “A passagem”.</li>
+<li>Escolha <b>Ninho</b> e clique no lado esquerdo da grade. Selecione <b>Alimento</b>, informe a quantidade e clique do lado direito.</li>
+<li>Use <b>Parede</b> para separar os dois lados. Deixe uma abertura. Se fechar a passagem por engano, use <b>Borracha</b> ou <b>Desfazer</b>.</li>
+<li>Clique em <b>Validar rotas</b>. Se uma fonte ficar inacessível, abra espaço para chegar até ela e valide de novo.</li>
+<li>Clique em <b>Salvar localmente</b> e depois em <b>Iniciar neste mapa</b>. Essa ação troca a simulação do monitor.</li></ol>
+<aside><b>Guarde uma cópia do desenho.</b>O mapa salvo localmente fica neste navegador. Use <b>Exportar JSON</b> para baixar um arquivo. Em outro navegador, abra o editor e escolha <b>Importar</b>.</aside>
+<h3>Volte a um momento salvo</h3>
+<p>No monitor, clique em <b>Salvar snapshot</b>. Abra <b>Histórico</b> e escolha a execução, ou seja, a partida que você quer rever. Arraste a linha do tempo para ver imagens gravadas. Clique em <b>Ver em 3D</b> para examinar uma delas.</p>
+<p>Para continuar daquele período, escolha um dos pontos salvos na lista de snapshots e clique em <b>Retomar em nova execução</b>. A cópia começa pausada. Clique em <b>Continuar</b>. O histórico original fica guardado.</p>
+<p class="note">Um mapa guarda o terreno. Um snapshot guarda também o estado da colônia, incluindo as formigas e o alimento naquele momento.</p>
+</section>
+<section id="experimentos">
+<header><strong>SWARM &nbsp; / &nbsp; Manual da colônia de formigas</strong><span>v1.0 &nbsp; • &nbsp; 5 / 7</span></header>
+<div class="tag">05 &nbsp; Experimentos</div>
+<h2>Quem entrega mais comida?</h2>
+<p class="lead">Compare duas estratégias no mesmo mapa. O laboratório faz as repetições para você enquanto a colônia do monitor continua rodando.</p>
+<div class="pair"><div><h3>Prepare quatro partidas</h3><ol>
+<li>Abra <b>Experimentos</b>. Em <b>Nome do experimento</b>, escreva “Teste de coleta”.</li>
+<li>Digite <b>1200</b> em <b>Ticks por execução</b>. São dois minutos no relógio da colônia.</li>
+<li>Em <b>Sementes</b>, digite <b>42, 43</b>. Cada número permite repetir uma sequência de sorteios do programa.</li>
+<li>Marque apenas <b>EXP-002 · Regras</b> e <b>Híbrido</b>. Escolha só o mapa <b>Bifurcação</b>.</li>
+<li>Confira a previsão de <b>4 execuções</b> e clique em <b>Iniciar lote</b>. Um lote é o conjunto de partidas que você acabou de preparar.</li></ol></div>
+<figure><img src="laboratorio.png" alt="Página Experimentos com formulário do lote, gráfico e tabela"><figcaption>Exemplo de um lote curto. Os números vão mudar conforme a duração escolhida.</figcaption></figure></div>
+<h3>Descubra o resultado</h3>
+<p>Quando aparecer <b>Concluído</b>, escolha <b>Entregas</b>. A barra mais longa mostra qual estratégia levou mais comida ao ninho, em média. Passe o mouse sobre ela para ver os extremos. Confira na tabela se a mesma estratégia venceu com as duas sementes.</p>
+<p><b>Exemplo da versão 1.0.</b> Regras fez 26 e 15 entregas. Somando os resultados e dividindo por dois, a média foi 20,5. Híbrido fez 29 e 16, com média de 22,5. O Híbrido entregou mais nas duas partidas. Com outras sementes, o resultado pode mudar.</p>
+<aside><b>Uma rodada pode enganar.</b>Em <b>Lotes salvos</b>, escolha o teste e clique em <b>Usar este plano</b>. Experimente outras sementes. Para abrir os resultados em uma planilha, baixe o arquivo <b>CSV</b>.</aside>
+</section>
+<section id="painel">
+<header><strong>SWARM &nbsp; / &nbsp; Manual da colônia de formigas</strong><span>v1.0 &nbsp; • &nbsp; 6 / 7</span></header>
+<div class="tag">06 &nbsp; Painel científico</div>
+<h2>Entenda o que mudou</h2>
+<p class="lead">Abra <b>Painel científico</b>. Escolha uma partida em <b>A</b> e, se quiser comparar, outra em <b>B</b>. Use o mesmo mapa, a mesma semente e o mesmo período.</p>
+<div class="pair"><figure><img src="playwright-genetica.png" alt="Painel científico com curva de diversidade, mapa e tabela das gerações G0 e G1"><figcaption>O gráfico compara as partidas. O mapa e a formiga selecionada pertencem à partida A.</figcaption></figure>
+<div><h3>Leia o gráfico</h3><p>Escolha um <b>Indicador</b>. Da esquerda para a direita, o tempo passa. Quanto mais alta a linha, maior o valor naquela hora.</p>
+<p>Arraste a linha do tempo para rever um momento. Marque <b>Acompanhar</b> para voltar ao último registro.</p>
+<h3>Conheça uma formiga</h3><p>Abra uma partida <b>EXP-005</b>. Em <b>Inspeção</b>, escolha uma formiga pelo número. Na seção <b>Genética</b>, veja suas características e seus pais, quando conhecidos.</p>
+<p><b>G0</b> é o grupo inicial. <b>G1</b> é a geração seguinte. As barras mostram como uma característica varia entre as formigas vivas.</p></div></div>
+<h3>Por que os números são diferentes?</h3>
+<p><b>Coletas</b> contam o alimento retirado das fontes. <b>Entregas</b> contam o que chegou ao ninho. <b>Estoque</b> indica quanto há no ninho agora.</p>
+<aside><b>Imagine que havia 20 unidades no ninho.</b>As formigas entregaram 8 e a colônia usou 3. O estoque agora é de 25 unidades. As 8 entregas continuam registradas.</aside>
+</section>
+<section id="ajuda">
+<header><strong>SWARM &nbsp; / &nbsp; Manual da colônia de formigas</strong><span>v1.0 &nbsp; • &nbsp; 7 / 7</span></header>
+<div class="tag">07 &nbsp; Ajuda rápida</div>
+<h2>Quando algo parece errado</h2>
+<h3>O monitor não abre</h3>
+<p>Use o endereço de quem iniciou o projeto. Se você mesmo vai iniciar, abra o PowerShell na pasta <b>swarm</b>, com o SDK do .NET 10 instalado, e execute o comando abaixo. Deixe a janela aberta e acesse <b>http://127.0.0.1:5180</b> no navegador. Se a janela mostrar outra porta, use o endereço exibido nela.</p>
+<pre>dotnet run --project tools/ArtificialAnts.Server</pre>
+<h3>As formigas estão paradas</h3>
+<p>Procure <b>Continuar</b> no monitor 2D. Se a população chegou a zero, clique em <b>Reiniciar</b> para começar de novo. Se apenas a vista 3D parou, use <b>Voltar ao vivo</b>. Uma imagem aberta pelo histórico permanece parada.</p>
+<h3>Não encontro minha partida</h3>
+<p>Abra <b>Histórico</b> e clique em <b>Atualizar</b>. Verifique o endereço no navegador. Duas portas diferentes, como 5180 e 5182, podem guardar partidas em lugares separados. No painel, confira também o filtro de mapa.</p>
+<h3>O que significa um traço no painel?</h3>
+<p>O programa não tem um valor para mostrar naquele ponto. Por exemplo, uma partida sem evolução pode ficar sem dados de genética. Um traço é diferente de zero.</p>
+<h3>A imagem está lenta</h3>
+<p>Reduza a velocidade para <b>1×</b> e experimente o modo 2D. <b>FPS</b> conta quantas imagens a aba desenha por segundo. <b>Ticks/s</b> conta quantos passos a colônia dá por segundo. O monitor também mostra o uso do processador (CPU), da memória (RAM) e, quando disponível, da parte gráfica do computador (GPU).</p>
+<aside><b>Terminou por hoje?</b>Salve um snapshot. Fechar a aba mantém a colônia em atividade. Se você iniciou o servidor e ninguém mais estiver usando, pressione <b>Ctrl+C</b> na janela do PowerShell para encerrá-lo.</aside>
+</section>
+</main>
+</body>
+</html>

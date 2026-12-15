@@ -4,7 +4,7 @@ Esta etapa complementa as fases 0 a 12. A auditoria cobre os 22 critérios funci
 
 ## Evidências
 
-A compilação Release de uma cópia limpa do código versionado terminou sem avisos nem erros. Passaram 106 testes, sendo 91 de .NET, 6 de JavaScript e 9 de Playwright. O teste do [painel genético](playwright-genetica.png) confere a identificação da geração na tabela e na ficha individual.
+A compilação Release de uma cópia limpa do código versionado terminou sem avisos nem erros. Passaram 106 testes, sendo 91 de .NET, 6 de JavaScript e 9 de Playwright. O teste do [painel genético](../tools/ArtificialAnts.Server/wwwroot/manual/playwright-genetica.png) confere a identificação da geração na tabela e na ficha individual.
 
 A tabela identifica as classes e os comportamentos verificáveis em [tests](../tests/). Os arquivos com extensão .cjs ficam na [suíte de navegador](../tests/e2e/).
 

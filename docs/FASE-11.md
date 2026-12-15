@@ -19,7 +19,7 @@ As folhas indicam carga. Fontes menores têm menos alimento e desaparecem quando
 
 As imagens foram renderizadas fora do navegador com os shaders e as malhas da aplicação, no tick 240 do mapa Clássico, semente 123456. Das 500 formigas, 125 transportavam alimento.
 
-As imagens abaixo registram a Fase 11 antes da correção do eixo vertical. Veja a [vista 3D atualizada](playwright-3d.png) e o [protocolo de validação](FASE-13.md).
+As imagens abaixo registram a Fase 11 antes da correção do eixo vertical. Veja a [vista 3D atualizada](../tools/ArtificialAnts.Server/wwwroot/manual/playwright-3d.png) e o [protocolo de validação](FASE-13.md).
 
 ![Formigas transportando alimento ao redor do ninho](phase11-nest.png)
 
