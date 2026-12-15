@@ -17,12 +17,17 @@ builder.Services.AddSingleton<ColonyRunner>();
 builder.Services.AddHostedService(services => services.GetRequiredService<ColonyRunner>());
 builder.Services.AddSingleton<PerformanceMonitor>();
 builder.Services.AddHostedService(services => services.GetRequiredService<PerformanceMonitor>());
+builder.Services.AddSingleton<Arena>();
+builder.Services.AddHostedService(services => services.GetRequiredService<Arena>());
 var app = builder.Build();
 app.UseStaticFiles();
 app.MapStaticAssets();
 app.UseAntiforgery();
 app.MapGet("/api/performance", (PerformanceMonitor monitor) => monitor.Latest is { } sample ? Results.Ok(sample) : Results.NoContent());
 app.MapGet("/api/frame", (ColonyRunner runner) => runner.Read());
+app.MapGet("/api/arena", (Arena arena) => arena.Read());
+app.MapPost("/api/arena/{current:guid}/{action}", (Arena arena, HttpRequest request, string action,
+    Guid current, ArtificialAnts.Runtime.MatchPlan? plan) => arena.Control(request, action, current, plan));
 app.MapEditor();
 app.MapLab();
 app.MapGet("/api/runs",(HistoryStore db) => db.Runs());

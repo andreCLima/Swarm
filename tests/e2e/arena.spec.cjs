@@ -1,0 +1,50 @@
+const { test, expect } = require("./server.cjs");
+
+test("dois ninhos disputam na mesma clareira em 2D e 3D", async ({ page,request },info) => {
+    const before=await (await request.get("/api/frame")).json();
+    await page.goto("/");
+    await page.getByRole("link",{name:"Competição"}).click();
+    const help=await request.get("/manual/competicao.html");
+    expect(await help.text()).toContain("Veja sua primeira disputa");
+    await expect(page.locator("#red")).toContainText("500 vivas");
+    await expect(page.locator("#blue")).toContainText("Híbrido");
+    await page.locator("#step").click();
+    await expect(page.locator("#time")).toContainText("Tick 1 de");
+    await page.locator("#trails").selectOption("blue");
+    await page.locator("#depth").click();
+    await expect(page.locator("#scene")).toBeVisible();
+    await expect(page.locator("#error")).toBeHidden();
+    await page.locator("#flat").click();
+    page.on("dialog", d=>d.accept());
+    await page.locator("#speed").selectOption("20");
+    await expect.poll(async()=> (await (await request.get("/api/arena")).json()).speed).toBe(20);
+    await page.locator("#terrain").selectOption("passages");
+    await page.locator("#ticks").fill("500");
+    await page.locator("#start").click();
+    await expect(page.locator("#status")).toHaveText("Concluída",{timeout:45000});
+    await expect(page.locator("#mapTitle")).toHaveText("Disputa nas passagens");
+    await expect(page.locator("#results tbody tr")).toHaveCount(2);
+    await expect(page.locator("#table tbody tr")).toHaveCount(2);
+    await page.screenshot({path:info.outputPath("arena.png"),fullPage:true});
+    await page.locator("#depth").click();
+    await page.locator("#trails").selectOption("");
+    await page.locator("#scene").screenshot({path:info.outputPath("arena3d.png")});
+    const download=page.waitForEvent("download");
+    await page.locator("#export").click();
+    expect((await download).suggestedFilename()).toContain("competicao");
+    await page.setViewportSize({width:360,height:820});
+    expect(await page.evaluate(()=>document.body.scrollWidth)).toBeLessThanOrEqual(360);
+    expect((await (await request.get("/api/frame")).json()).runId).toEqual(before.runId);
+});
+
+test("campeonato exige autorização local e aceita apenas estratégias conhecidas", async ({request})=>{
+    const {id}=await (await request.get("/api/arena")).json();
+    const url="/api/arena/"+id+"/new";
+    const data={red:"exp-002",blue:"hybrid",mode:"league",seed:7,ticks:2,mirror:true,avoid:false};
+    const headers={"X-Swarm-Arena":"1"};
+    expect((await request.post(url,{data})).status()).toBe(400);
+    expect((await request.post(url,{headers,data:{...data,red:"fake"}})).status()).toBe(400);
+    expect((await request.post(url,{headers,data})).status()).toBe(200);
+    expect((await request.post(url,{headers,data})).status()).toBe(409);
+    await expect.poll(async()=> (await (await request.get("/api/arena")).json()).results.length).toBe(12);
+});

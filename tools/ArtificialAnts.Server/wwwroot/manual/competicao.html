@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swarm • Como jogar com dois ninhos</title>
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<nav aria-label="Manual"><a href="/arena.html">Voltar à competição</a><a href="index.html">Manual da colônia</a></nav>
+<main>
+<h1>Dois ninhos, a mesma comida</h1>
+<section>
+<header><strong>SWARM &nbsp; / &nbsp; Competição</strong><span>v1.1 &nbsp; • &nbsp; 1 / 2</span></header>
+<h2>Veja sua primeira disputa</h2>
+<p class="lead">As vermelhas moram à esquerda. As azuis, à direita. Cada ninho começa com 500 formigas. Os dois procuram comida nas mesmas três fontes, mas cada um tem seu próprio estoque.</p>
+<ol>
+<li>Abra <b>Competição</b> no monitor. Para acompanhar a partida preparada, clique em <b>Iniciar</b> abaixo do mapa. Se ela já estiver em andamento, observe o placar.</li>
+<li>Escolha <b>5×</b> para acelerar. Use <b>Pausar</b> e <b>+1 tick</b> para avançar um passo de cada vez. Dez passos equivalem a um segundo da colônia.</li>
+<li>Em <b>Trilhas de alimento</b>, escolha uma equipe. A mancha verde mostra os sinais que ela deixou. Cada grupo só percebe as próprias trilhas. Alterne entre <b>2D</b> e <b>3D</b> sem interromper a disputa.</li>
+<li>Na seção <b>Resultados</b>, veja quem venceu. Use <b>Baixar resultados</b> para guardar um arquivo JSON com as opções, as partidas concluídas e a classificação.</li>
+</ol>
+<h3>Por que as estratégias trocam de lado?</h3>
+<p>Imagine que Regras fez 177 entregas à esquerda e Híbrido fez 183 à direita. Na volta, Híbrido fez 177 à esquerda e Regras fez 183 à direita. Cada estratégia somou 360. Houve empate, embora o lado azul tenha vencido as duas partidas.</p>
+<p>Use a mesma <b>semente</b> para repetir os sorteios de cada lado. Mude esse número para ver se o resultado se mantém. Uma disputa simultânea conta uma fonte procurada pelos dois grupos no mesmo passo. Se a comida acabar, um sorteio decide a ordem de coleta.</p>
+<aside><b>O placar é temporário.</b>Outra aba controla a mesma arena. Ao iniciar uma nova competição ou encerrar o servidor, você perde os resultados anteriores da arena. A simulação individual e seu histórico continuam separados.</aside>
+</section>
+<section>
+<header><strong>SWARM &nbsp; / &nbsp; Competição</strong><span>v1.1 &nbsp; • &nbsp; 2 / 2</span></header>
+<h2>Monte seu próprio desafio</h2>
+<p>Em <b>Nova competição</b>, escolha a clareira aberta ou o mapa com passagens estreitas. Defina o objetivo e, quando houver essa opção, a estratégia de cada lado. Clique em <b>Iniciar nova competição</b> para aplicar suas escolhas.</p>
+<dl>
+<dt>Corrida por alimento</dt><dd>Há 360 unidades no mapa. Vence quem entregar mais comida ao ninho até o fim da partida. Comida em trânsito ainda não conta.</dd>
+<dt>Comida escassa</dt><dd>A regra é a mesma, mas há apenas 36 unidades para os dois grupos dividirem.</dd>
+<dt>Exploração do mapa</dt><dd>Vence quem visitar mais quadrados diferentes. As duas equipes podem ganhar pontos no mesmo lugar.</dd>
+<dt>Sobrevivência</dt><dd>Vence quem tiver mais formigas vivas ao final, contando as que nasceram. Tente 3.000 passos para acompanhar o envelhecimento.</dd>
+<dt>Evolução genética</dt><dd>Um grupo escolhe os pais por seleção e outro por sorteio. Compare as entregas. G0 são as fundadoras. G1 indica que já nasceu a primeira geração.</dd>
+<dt>Campeonato de IA</dt><dd>Regras, Neural, Mini-Transformer e Híbrido jogam entre si. São seis confrontos de ida e volta. A soma das entregas define cada confronto. Vitória vale 3 pontos, empate vale 1 e derrota vale 0.</dd>
+</dl>
+<h3>O que acontece ao evitar rivais?</h3>
+<p>Durante a exploração, a formiga pode dar meia-volta se perceber rivais no quadrado à frente. Ela continua seguindo suas trilhas, coletando alimento e voltando ao ninho. Experimente repetir a mesma competição com a opção ligada e desligada.</p>
+<aside><b>Para uma comparação rápida</b>Escolha Passagens, Regras contra Híbrido, semente 123456 e 500 ticks por partida. Marque a troca de lados e acompanhe a soma das entregas.</aside>
+</section>
+</main>
+</body>
+</html>

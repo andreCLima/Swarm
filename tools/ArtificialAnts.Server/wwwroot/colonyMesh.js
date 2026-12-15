@@ -117,13 +117,18 @@ export function terrainMesh(world) {
                 mesh.triangle([x-1.7,y+k,0],[x+1.7,y+k,0],[x+k*6,y+2,8+(i%5)],k ? 0x799a41 : 0xa3bc43);
         } else mesh.oval(x,y,0,1+i%4,1+i%3,1+i%2,i%2 ? 0xc39e65 : 0xf8da9d,5,2);
     }
-    const {x,y} = world.nest.position, r = world.map ? 17 : 36;
-    for (let i=0;i<3;i++)
-        mesh.oval(x,y,i*r*.12,r*(1-i*.16),r*(1-i*.16),r*.26,[0xb46432,0xd48441,0xe59f55][i],16,4);
-    mesh.oval(x,y,r*.485,r*.37,r*.37,1.5,0x462718,16,4);
-    for (let i=0;i<18;i++) {
-        const t=i*Math.PI/9;
-        mesh.oval(x+Math.cos(t)*r*.49,y+Math.sin(t)*r*.49,r*.42,r*.12,r*.12,r*.1,0xf1b665,6,3);
+    const nests=world.secondNest ? [world.nest,world.secondNest] : [world.nest];
+    for (const nest of nests) {
+        const bands=!world.secondNest ? [0xb46432,0xd48441,0xe59f55]
+            : nest===world.nest ? [0x932033,0xd5353f,0xff6546] : [0x123787,0x255ac6,0x42aafa];
+        const {x,y} = nest.position, r = world.map ? 17 : 36;
+        for (let i=0;i<3;i++)
+            mesh.oval(x,y,i*r*.12,r*(1-i*.16),r*(1-i*.16),r*.26,bands[i],16,4);
+        mesh.oval(x,y,r*.485,r*.37,r*.37,1.5,0x462718,16,4);
+        for (let i=0;i<18;i++) {
+            const t=i*Math.PI/9;
+            mesh.oval(x+Math.cos(t)*r*.49,y+Math.sin(t)*r*.49,r*.42,r*.12,r*.12,r*.1,0xf1b665,6,3);
+        }
     }
     return mesh;
 }

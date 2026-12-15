@@ -13,6 +13,7 @@ uniform vec2 viewScale;
 uniform vec2 shift;
 uniform vec2 angle;
 uniform vec3 nest;
+uniform vec2 otherNest;
 uniform int mode;
 out vec3 color;
 out vec2 uv;
@@ -32,7 +33,7 @@ void main() {
     else p*=instance.w;
     p.xy=rotation*p.xy+instance.xy;
     if (mode==1) {
-        float r=distance(instance.xy,nest.xy)/nest.z;
+        float r=min(distance(instance.xy,nest.xy),distance(instance.xy,otherNest))/nest.z;
         p.z+=nest.z*.51*(1.0-smoothstep(.25,1.05,r));
     }
     uv=p.xy/size;
@@ -45,6 +46,10 @@ void main() {
     vec3 n=vec3(rotation*normal.xy,normal.z);
     float light=.68+.44*max(0.,dot(n,normalize(vec3(-.5,-.55,.84))))+.06*n.z;
     color=pigment*light;
+    if(mode==1 && extra.y!=0.) {
+        vec3 team=extra.y<0. ? vec3(.86,.055,.07) : vec3(.025,.24,.86);
+        color=team*light*(.65+pigment.r);
+    }
     if(mode==2) color=mix(vec3(.75,.62,.39),pigment,extra.x);
 }`;
 const fragment = `#version 300 es
@@ -123,14 +128,14 @@ class Batch {
         this.last ??= 0;
     }
 
-    add(x,y,rotation,scale,phase=0) {
+    add(x,y,rotation,scale,phase=0,team=0) {
         const offset=this.count++*6;
         this.set(offset,x);
         this.set(offset+1,y);
         this.set(offset+2,rotation);
         this.set(offset+3,scale);
         this.set(offset+4,phase);
-        this.set(offset+5,0);
+        this.set(offset+5,team);
     }
 
     set(i,value) {
@@ -162,7 +167,7 @@ export class ColonyRenderer {
         this.gl=gl;
         const program=programFor(gl);
         gl.useProgram(program);
-        this.u=Object.fromEntries(["size","viewScale","shift","angle","nest","mode"].map(k=>[k,gl.getUniformLocation(program,k)]));
+        this.u=Object.fromEntries(["size","viewScale","shift","angle","nest","otherNest","mode"].map(k=>[k,gl.getUniformLocation(program,k)]));
         gl.enable(gl.DEPTH_TEST);
         gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
         for (const p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])
@@ -234,7 +239,7 @@ export class ColonyRenderer {
                 const {x,y}=a.position, size=a.stage===0 ? .64 : 1;
                 const old=previous?.get(a.id);
                 const moving=old && (old.x!==x || old.y!==y);
-                batch.add(x,y,a.rotation,size,moving ? tick*1.7+a.id : 0);
+                batch.add(x,y,a.rotation,size,moving ? tick*1.7+a.id : 0,a.team);
                 if (a.carryingFood) this.leaves.add(x,y,a.rotation,size);
             }
             this.dirty=false;
@@ -253,6 +258,8 @@ export class ColonyRenderer {
         gl.uniform2f(u.viewScale,2*scale/width,2*scale/height);
         gl.uniform2f(u.shift,2*this.x/width,-2*this.y/height);
         gl.uniform2f(u.angle,this.yaw,this.pitch);
+        const other=world.secondNest ?? world.nest;
+        gl.uniform2f(u.otherNest,other.position.x,other.position.y);
         gl.uniform3f(u.nest,world.nest.position.x,world.nest.position.y,world.map ? 17 : 36);
         gl.uniform1i(u.mode,0);
         this.terrain.draw();

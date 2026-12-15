@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swarm · Competição</title>
+<link rel="stylesheet" href="arena.css">
+<script type="module" src="arena.js"></script>
+</head>
+<body>
+<header><nav><strong>Swarm <span>/ &nbsp; Competição</span></strong><a href="/manual/competicao.html" target="_blank" rel="noopener">Como jogar</a><a href="/">Monitor individual ↗</a></nav></header>
+<main>
+<div class="row"><h1 id="mapTitle">Disputa na clareira</h1><span id="status" role="status">Abrindo a arena…</span></div>
+<p id="error" role="alert" hidden></p>
+<div class="layout">
+<section>
+<div class="row"><h2 id="title">Placar</h2><span id="round"></span></div>
+<div class="scores"><article id="red"></article><article id="blue"></article></div>
+<div class="row toolbar">
+<span class="switch"><button id="flat" aria-pressed="true">2D</button><button id="depth" aria-pressed="false">3D</button></span>
+<label>Trilhas de alimento <select id="trails"><option value="">Ocultas</option><option value="red">Vermelhas</option><option value="blue">Azuis</option></select></label>
+</div>
+<div class="scene">
+<canvas id="map" width="1520" height="880" aria-label="Arena em 2D, ninho vermelho à esquerda e azul à direita"></canvas>
+<canvas id="scene" hidden aria-label="Arena em 3D"></canvas>
+</div>
+<div class="row small"><span id="time"></span><span id="food"></span><span id="contested"></span></div>
+<progress id="progress" aria-label="Progresso da partida" max="1" value="0"></progress>
+<div class="row"><button class="primary" id="toggle" disabled>Iniciar</button><button id="step" disabled>+1 tick</button>
+<label>Velocidade <select id="speed"><option value="1">1×</option><option value="5">5×</option><option value="20">20×</option></select></label></div>
+</section>
+<form id="plan">
+<h2>Nova competição</h2>
+<label>Mapa<select id="terrain"><option value="plain">Clareira</option><option value="passages">Passagens</option></select></label>
+<label>Objetivo<select id="mode">
+<option value="food">Corrida por alimento</option><option value="scarcity">Comida escassa</option>
+<option value="territory">Exploração do mapa</option><option value="survival">Sobrevivência</option>
+<option value="evolution">Evolução genética</option><option value="league">Campeonato de IA</option>
+</select></label>
+<p id="hint"></p>
+<div id="strategies">
+<label>Vermelhas · esquerda<select id="a"></select></label>
+<label>Azuis · direita<select id="b"></select></label>
+</div>
+<div class="pair">
+<label>Semente<input id="seed" type="number" min="0" max="2147483647" value="123456" required></label>
+<label>Ticks por partida<input id="ticks" type="number" min="1" max="5000" value="1200" required></label>
+</div>
+<label><input id="mirror" type="checkbox" checked> Trocar os lados na volta</label>
+<label><input id="avoid" type="checkbox"> Evitar rivais ao explorar</label>
+<button class="primary" id="start" disabled>Iniciar nova competição</button>
+<p>A arena é compartilhada entre abas. Uma nova competição substitui o placar atual. A colônia do monitor individual continua separada.</p>
+</form>
+</div>
+<section class="history">
+<div class="row"><h2>Resultados</h2><button id="export" disabled>Baixar resultados</button></div>
+<p id="winner" aria-live="polite"></p>
+<div id="table"></div>
+<div id="results">As partidas concluídas aparecem aqui.</div>
+</section>
+</main>
+</body>
+</html>
