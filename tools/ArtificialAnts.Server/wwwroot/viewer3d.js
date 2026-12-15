@@ -20,7 +20,9 @@ function start() {
         pending=true;
         requestAnimationFrame(()=>{
             pending=false;
+            if (!view.frame) return;
             view.draw();
+            window.swarmDrawn();
             el("zoom").textContent=Math.round(100*view.zoom)+"%";
         });
     }

@@ -28,6 +28,18 @@ public sealed class ColonyRunner : BackgroundService
     private RecordedRun run;
     private SimulationEngine Engine => run.Engine;
     private ExperimentConfig Active => Engine.Configuration;
+    private StepCounts counts = new();
+
+    internal StepCounts TakeCounts()
+    {
+        lock (gate)
+        {
+            var previous = counts;
+            counts = new();
+            return previous;
+        }
+    }
+
     private bool paused;
     private int speed = 1;
     public LifeConfig? Life => Active.Life;
@@ -113,7 +125,7 @@ public sealed class ColonyRunner : BackgroundService
     private void Advance()
     {
         if (Extinct || run.Failed) { paused=true; return; }
-        run.Step(paused);
+        run.Step(paused, counts);
         if (Extinct)
         {
             paused=true;

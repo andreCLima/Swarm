@@ -2,6 +2,7 @@
 @using Microsoft.JSInterop
 @implements IAsyncDisposable
 @inject ColonyRunner Runner
+@inject PerformanceMonitor Performance
 @inject IJSRuntime JS
 
 <header><div class="wrap">
@@ -73,6 +74,22 @@
                 <span><i></i>Formiga</span><span><i></i>Ninho</span>
                 <span><i></i>Alimento</span><span><i></i>Obstáculo</span>
             </footer>
+            <div class="performance">
+                <div class="row"><strong>Desempenho ao vivo</strong><b id="render-rate">— FPS</b></div>
+                @if (Performance.Latest is { } sample)
+                {
+                    <div class="readings">
+                        <span>Ticks/s <b>@FormatRate(sample.TicksPerSecond)</b></span>
+                        <span>Eventos/s <b>@FormatRate(sample.EventsPerSecond)</b></span>
+                        <span>Motor · ms/tick <b>@FormatRate(sample.SimulationMs)</b></span>
+                        <span>Inferências/s <b>@FormatRate(sample.InferencesPerSecond)</b></span>
+                        <span>Inferência · ms/lote <b>@FormatRate(sample.InferenceMs)</b></span>
+                        <span>CPU do servidor <b>@FormatRate(sample.CpuPercent, "%")</b></span>
+                        <span>RAM do servidor <b>@FormatRate(sample.WorkingSetMiB, " MiB")</b></span>
+                        <span title="Motor gráfico mais ocupado de toda a máquina">GPU do sistema <b>@FormatRate(sample.HostGpuPercent, "%")</b></span>
+                    </div>
+                }
+            </div>
         </section>
         <aside>
             <h2>Simulação</h2>
@@ -135,7 +152,7 @@
     {
         <p>@(Extinct ? "A população chegou a zero. Reinicie para repetir o cenário." :
             view.Frame.Pheromones == null ? "IA baseada em regras · As formigas com uma folha verde levam alimento ao ninho." :
-            "Fase 8 · Consulte as decisões, a herança e a distribuição de genes no painel científico.")</p>
+            "Consulte as decisões e as métricas da colônia no painel científico.")</p>
         @if (view.Upper + view.Lower > 0)
         {
             <p>Travessias completas · Ponte superior <b>@view.Upper</b> · Ponte inferior <b>@view.Lower</b></p>
@@ -156,6 +173,9 @@
 </main>
 
 @code {
+    private static string FormatRate(double? value, string suffix = "") =>
+        value?.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("pt-BR")) is { } text ? text + suffix : "—";
+
     private string layer = "all";
     private static readonly (string Key, string Label, string Color)[] Channels =
     [
@@ -230,10 +250,18 @@
         {
             ViewState? previous = null;
             string? previousLayer = null;
+            ArtificialAnts.Runtime.PerformanceSample? lastSample = null;
             do
             {
                 view = Runner.Read();
-                if (view == previous && layer == previousLayer) continue;
+                var sample = Performance.Latest;
+                if (view == previous && layer == previousLayer)
+                {
+                    if (sample != lastSample) StateHasChanged();
+                    lastSample = sample;
+                    continue;
+                }
+                lastSample = sample;
                 previous = view;
                 previousLayer = layer;
                 StateHasChanged();

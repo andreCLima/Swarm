@@ -1,4 +1,4 @@
-﻿@page "/"
+@page "/"
 @page "/dashboard"
 @inject NavigationManager Navigation
 @using Microsoft.AspNetCore.Components.Web
@@ -29,6 +29,7 @@
     else
     {
         <Monitor @rendermode="RenderMode.InteractiveServer" />
+        <script src="/renderRate.js"></script>
     }
     <script src="/terrain.js"></script>
     <script src="/map.js"></script>

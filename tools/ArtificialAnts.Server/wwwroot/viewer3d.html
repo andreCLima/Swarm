@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Swarm · Colônia 3D</title>
 <link rel="stylesheet" href="/viewer3d.css">
+<script defer src="/renderRate.js"></script>
 <script type="module" src="/viewer3d.js"></script>
 </head>
 <body>
@@ -39,6 +40,6 @@
 <label title="Células vistas nos quadros recebidos desde a abertura desta visualização"><input id="area" type="checkbox">Área observada</label>
 <button id="freeze">Congelar vista</button>
 </footer>
-<div class="key"><span>● Alimento</span><span>● Ninho</span><span>● Perigo</span><span>● Área observada nesta vista</span><output id="zoom">100%</output></div>
+<div class="key"><span>● Alimento</span><span>● Ninho</span><span>● Perigo</span><span>● Área observada nesta vista</span><span id="render-rate">— FPS</span><output id="zoom">100%</output></div>
 </body>
 </html>

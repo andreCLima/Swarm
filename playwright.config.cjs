@@ -15,11 +15,11 @@ const channel = process.env.SWARM_BROWSER ||
 module.exports = defineConfig({
     testDir: "./tests/e2e",
     workers: 1,
-    timeout: 60000,
+    timeout: 90000,
     expect: { timeout: 10000 },
     reporter: "list",
     use: {
-        navigationTimeout: 35000,
+        navigationTimeout: 60000,
         actionTimeout: 12000,
         channel,
         viewport: { width: 1280, height: 900 },

@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
     const tau = Math.PI * 2;
     const terrain = document.createElement("canvas");
     let background;
@@ -190,5 +190,6 @@
             c.stroke();
         }
         c.restore();
+        window.swarmDrawn?.();
     };
 })();

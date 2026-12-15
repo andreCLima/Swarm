@@ -69,11 +69,14 @@ public sealed class RecordedRun
         return new(store,engine,data.Options,parent,data.Counters,requestedTicks);
     }
 
-    public void Step(bool paused = false)
+    public void Step(bool paused = false) => Step(paused, null);
+
+    public void Step(bool paused, StepCounts? counts)
     {
         if (Failed) throw new InvalidOperationException("A gravação foi interrompida.");
         var before = Engine.Frame;
-        Engine.Step();
+        if (counts == null) Engine.Step();
+        else counts.Step(Engine);
         var after = Engine.Frame;
         LastBatch = observation.Observe(before,after,Engine.EnergyDebits,options);
         if (Engine.BatchBrain is TimedBrain timer && LastBatch.Metrics.Length > 0)

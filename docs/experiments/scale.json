@@ -1,0 +1,254 @@
+[
+  {
+    "round": 1,
+    "Population": 500,
+    "Seed": 123456,
+    "ConfigurationHash": "B89F2317137308F13535254EEFBFC13DC736168DCE9FF3F5EFB61281E1C1D6D3",
+    "StateHash": "E2AF6EF9B18F4D79584AF2BD716D3FA3455F1153B1B8436C7CE5B2C7FD8F4BF6",
+    "WarmupTicks": 20,
+    "FinalPopulation": 500,
+    "Metrics": {
+      "Seconds": 0.7268376,
+      "Ticks": 300,
+      "TicksPerSecond": 412.7469464980898,
+      "SimulationMs": 2.4192516666666672,
+      "EventsPerSecond": 201099.9430959543,
+      "InferencesPerSecond": 206373.4732490449,
+      "InferenceMs": 0.7472096666666667,
+      "CpuPercent": 8.778038358683334,
+      "WorkingSetMiB": 61.8203125,
+      "HostGpuPercent": 8.715709635581192
+    }
+  },
+  {
+    "round": 1,
+    "Population": 1000,
+    "Seed": 123456,
+    "ConfigurationHash": "93CA4385F39603F2E26A16B693C9A922012BAFD9958677207EF23BF0DE2EB595",
+    "StateHash": "232167DBF77ADED53B2CB857AA2C7A7B981660EDE91CE70553F2797C05165F77",
+    "WarmupTicks": 20,
+    "FinalPopulation": 1000,
+    "Metrics": {
+      "Seconds": 0.8835783,
+      "Ticks": 300,
+      "TicksPerSecond": 339.52848321422107,
+      "SimulationMs": 2.941945666666667,
+      "EventsPerSecond": 332315.7664691403,
+      "InferencesPerSecond": 339528.4832142211,
+      "InferenceMs": 1.0046503333333339,
+      "CpuPercent": 10.168170721259225,
+      "WorkingSetMiB": 67.8828125,
+      "HostGpuPercent": 8.87013904652177
+    }
+  },
+  {
+    "round": 1,
+    "Population": 5000,
+    "Seed": 123456,
+    "ConfigurationHash": "D480E6C163ACF6E09317841D9230EB7DE408D1C5BB8806F785A286D7815E2B66",
+    "StateHash": "5F006C88892BACBC98D77AD8797F180BF906B07CF34081A895B7AE52604D1BCA",
+    "WarmupTicks": 20,
+    "FinalPopulation": 5000,
+    "Metrics": {
+      "Seconds": 2.2168448,
+      "Ticks": 300,
+      "TicksPerSecond": 135.327470827006,
+      "SimulationMs": 7.384776666666668,
+      "EventsPerSecond": 668496.5045816469,
+      "InferencesPerSecond": 676637.3541350301,
+      "InferenceMs": 3.296316999999999,
+      "CpuPercent": 9.573948673959192,
+      "WorkingSetMiB": 64.57421875,
+      "HostGpuPercent": 8.279004722154
+    }
+  },
+  {
+    "round": 1,
+    "Population": 10000,
+    "Seed": 123456,
+    "ConfigurationHash": "C346B290DADAB1F1FD6ED8949373378EE177F66109B14017859B726CA7862D89",
+    "StateHash": "8130101566DBB2D0355BE1BC76440F27579630AFE7B55E6F97D25297A6C98BA8",
+    "WarmupTicks": 20,
+    "FinalPopulation": 10000,
+    "Metrics": {
+      "Seconds": 4.7385055,
+      "Ticks": 300,
+      "TicksPerSecond": 63.31110093678271,
+      "SimulationMs": 15.790684999999995,
+      "EventsPerSecond": 625826.0120200346,
+      "InferencesPerSecond": 633111.0093678271,
+      "InferenceMs": 7.362450999999995,
+      "CpuPercent": 8.271111710925172,
+      "WorkingSetMiB": 110.10546875,
+      "HostGpuPercent": 9.396510586999469
+    }
+  },
+  {
+    "round": 2,
+    "Population": 500,
+    "Seed": 123456,
+    "ConfigurationHash": "B89F2317137308F13535254EEFBFC13DC736168DCE9FF3F5EFB61281E1C1D6D3",
+    "StateHash": "E2AF6EF9B18F4D79584AF2BD716D3FA3455F1153B1B8436C7CE5B2C7FD8F4BF6",
+    "WarmupTicks": 20,
+    "FinalPopulation": 500,
+    "Metrics": {
+      "Seconds": 0.6219029,
+      "Ticks": 300,
+      "TicksPerSecond": 482.39041818264553,
+      "SimulationMs": 2.069376333333334,
+      "EventsPerSecond": 235031.86751500916,
+      "InferencesPerSecond": 241195.20909132276,
+      "InferenceMs": 0.6284003333333339,
+      "CpuPercent": 8.793575331454475,
+      "WorkingSetMiB": 63.73046875,
+      "HostGpuPercent": 10.761497985324182
+    }
+  },
+  {
+    "round": 2,
+    "Population": 1000,
+    "Seed": 123456,
+    "ConfigurationHash": "93CA4385F39603F2E26A16B693C9A922012BAFD9958677207EF23BF0DE2EB595",
+    "StateHash": "232167DBF77ADED53B2CB857AA2C7A7B981660EDE91CE70553F2797C05165F77",
+    "WarmupTicks": 20,
+    "FinalPopulation": 1000,
+    "Metrics": {
+      "Seconds": 0.9129677,
+      "Ticks": 300,
+      "TicksPerSecond": 328.59870069883084,
+      "SimulationMs": 3.040188,
+      "EventsPerSecond": 321618.16896698537,
+      "InferencesPerSecond": 328598.7006988308,
+      "InferenceMs": 1.029606333333334,
+      "CpuPercent": 9.412983613768592,
+      "WorkingSetMiB": 67.921875,
+      "HostGpuPercent": 12.784702295552364
+    }
+  },
+  {
+    "round": 2,
+    "Population": 5000,
+    "Seed": 123456,
+    "ConfigurationHash": "D480E6C163ACF6E09317841D9230EB7DE408D1C5BB8806F785A286D7815E2B66",
+    "StateHash": "5F006C88892BACBC98D77AD8797F180BF906B07CF34081A895B7AE52604D1BCA",
+    "WarmupTicks": 20,
+    "FinalPopulation": 5000,
+    "Metrics": {
+      "Seconds": 2.3749783,
+      "Ticks": 300,
+      "TicksPerSecond": 126.31694361165322,
+      "SimulationMs": 7.912877333333325,
+      "EventsPerSecond": 623985.9117870677,
+      "InferencesPerSecond": 631584.7180582661,
+      "InferenceMs": 3.4684573333333293,
+      "CpuPercent": 9.594385908003174,
+      "WorkingSetMiB": 77.21484375,
+      "HostGpuPercent": 8.715427006775123
+    }
+  },
+  {
+    "round": 2,
+    "Population": 10000,
+    "Seed": 123456,
+    "ConfigurationHash": "C346B290DADAB1F1FD6ED8949373378EE177F66109B14017859B726CA7862D89",
+    "StateHash": "8130101566DBB2D0355BE1BC76440F27579630AFE7B55E6F97D25297A6C98BA8",
+    "WarmupTicks": 20,
+    "FinalPopulation": 10000,
+    "Metrics": {
+      "Seconds": 3.8985812,
+      "Ticks": 300,
+      "TicksPerSecond": 76.95107132820524,
+      "SimulationMs": 12.991095333333337,
+      "EventsPerSecond": 760656.210007887,
+      "InferencesPerSecond": 769510.7132820524,
+      "InferenceMs": 5.679572,
+      "CpuPercent": 9.184698183705054,
+      "WorkingSetMiB": 101.59375,
+      "HostGpuPercent": 18.472355578218785
+    }
+  },
+  {
+    "round": 3,
+    "Population": 500,
+    "Seed": 123456,
+    "ConfigurationHash": "B89F2317137308F13535254EEFBFC13DC736168DCE9FF3F5EFB61281E1C1D6D3",
+    "StateHash": "E2AF6EF9B18F4D79584AF2BD716D3FA3455F1153B1B8436C7CE5B2C7FD8F4BF6",
+    "WarmupTicks": 20,
+    "FinalPopulation": 500,
+    "Metrics": {
+      "Seconds": 0.5519722,
+      "Ticks": 300,
+      "TicksPerSecond": 543.5056330735497,
+      "SimulationMs": 1.8369780000000007,
+      "EventsPerSecond": 264808.6262315385,
+      "InferencesPerSecond": 271752.81653677486,
+      "InferenceMs": 0.5391333333333335,
+      "CpuPercent": 8.72817205890683,
+      "WorkingSetMiB": 65.390625,
+      "HostGpuPercent": 12.037867767735271
+    }
+  },
+  {
+    "round": 3,
+    "Population": 1000,
+    "Seed": 123456,
+    "ConfigurationHash": "93CA4385F39603F2E26A16B693C9A922012BAFD9958677207EF23BF0DE2EB595",
+    "StateHash": "232167DBF77ADED53B2CB857AA2C7A7B981660EDE91CE70553F2797C05165F77",
+    "WarmupTicks": 20,
+    "FinalPopulation": 1000,
+    "Metrics": {
+      "Seconds": 0.9432341,
+      "Ticks": 300,
+      "TicksPerSecond": 318.05465896536185,
+      "SimulationMs": 3.140936666666667,
+      "EventsPerSecond": 311298.117826741,
+      "InferencesPerSecond": 318054.6589653618,
+      "InferenceMs": 1.0364476666666658,
+      "CpuPercent": 9.387029865297139,
+      "WorkingSetMiB": 67.8828125,
+      "HostGpuPercent": 10.361491350007716
+    }
+  },
+  {
+    "round": 3,
+    "Population": 5000,
+    "Seed": 123456,
+    "ConfigurationHash": "D480E6C163ACF6E09317841D9230EB7DE408D1C5BB8806F785A286D7815E2B66",
+    "StateHash": "5F006C88892BACBC98D77AD8797F180BF906B07CF34081A895B7AE52604D1BCA",
+    "WarmupTicks": 20,
+    "FinalPopulation": 5000,
+    "Metrics": {
+      "Seconds": 2.2593806,
+      "Ticks": 300,
+      "TicksPerSecond": 132.77975388475937,
+      "SimulationMs": 7.527187000000003,
+      "EventsPerSecond": 655911.1820292694,
+      "InferencesPerSecond": 663898.7694237969,
+      "InferenceMs": 3.6061656666666666,
+      "CpuPercent": 9.508966749559592,
+      "WorkingSetMiB": 74.171875,
+      "HostGpuPercent": 6.328759478317901
+    }
+  },
+  {
+    "round": 3,
+    "Population": 10000,
+    "Seed": 123456,
+    "ConfigurationHash": "C346B290DADAB1F1FD6ED8949373378EE177F66109B14017859B726CA7862D89",
+    "StateHash": "8130101566DBB2D0355BE1BC76440F27579630AFE7B55E6F97D25297A6C98BA8",
+    "WarmupTicks": 20,
+    "FinalPopulation": 10000,
+    "Metrics": {
+      "Seconds": 4.313623,
+      "Ticks": 300,
+      "TicksPerSecond": 69.54710692149037,
+      "SimulationMs": 14.37470400000001,
+      "EventsPerSecond": 687468.5154451375,
+      "InferencesPerSecond": 695471.0692149036,
+      "InferenceMs": 7.19937533333333,
+      "CpuPercent": 8.934871375330358,
+      "WorkingSetMiB": 88.56640625,
+      "HostGpuPercent": 8.23194462456344
+    }
+  }
+]

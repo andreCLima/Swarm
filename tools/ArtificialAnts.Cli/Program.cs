@@ -12,8 +12,25 @@ using var factory = LoggerFactory.Create(builder => builder.AddSimpleConsole(opt
 var log = factory.CreateLogger("Ants");
 int Usage()
 {
-    log.LogError("Uso: train-transformer origem destino largura épocas | train origem destino largura épocas | validate arquivo | simulate arquivo --ticks N | resume ID --ticks N [--at N] | history [ID]. Opções: --db caminho, --seed N, --blind, --map arquivo, --snapshot-every N");
+    log.LogError("Uso: benchmark arquivo população ticks | train-transformer origem destino largura épocas | train origem destino largura épocas | validate arquivo | simulate arquivo --ticks N | resume ID --ticks N [--at N] | history [ID]. Opções: --db caminho, --seed N, --blind, --map arquivo, --snapshot-every N");
     return 2;
+}
+
+if (args.FirstOrDefault() == "benchmark")
+{
+    if (args.Length != 4 || !int.TryParse(args[2], out int population) ||
+        !int.TryParse(args[3], out int steps)) return Usage();
+    try
+    {
+        var source = ExperimentConfig.Parse(File.ReadAllText(args[1]));
+        Console.WriteLine(JsonSerializer.Serialize(BenchmarkResult.Run(source, population, steps)));
+        return 0;
+    }
+    catch (Exception e) when (e is ArgumentException or JsonException or IOException or UnauthorizedAccessException)
+    {
+        log.LogError("{Reason}", e.Message);
+        return 1;
+    }
 }
 
 if (args.FirstOrDefault() is "train" or "train-transformer")
