@@ -42,6 +42,20 @@ O Playwright inicia o servidor compilado em Release na máquina local, em porta 
 
 As capturas ficam em `test-results/` até a próxima execução. Em caso de falha, abra o arquivo de rastreamento com `npx playwright show-trace caminho/trace.zip`. Veja exemplos do [monitor 2D](tools/ArtificialAnts.Server/wwwroot/manual/playwright-2d.png) e da [vista 3D](tools/ArtificialAnts.Server/wwwroot/manual/playwright-3d.png) capturados no Edge.
 
+## Animação do README
+
+`tools/demo/record-demo.cjs` grava a disputa da arena e gera `docs/demo-arena.gif`. O script usa o mesmo Playwright dos testes e precisa do [ffmpeg](https://ffmpeg.org/) no PATH. Ele sobe o servidor compilado em Release em porta dinâmica, com SQLite em memória, e não interfere em outro servidor aberto.
+
+```powershell
+dotnet build ArtificialAnts.sln -c Release
+npm.cmd run demo:record
+Copy-Item artifacts\demo\demo-arena.gif docs\demo-arena.gif
+```
+
+O padrão reproduz a primeira disputa do README em 3D: mapa Passagens, Regras contra Híbrido, semente 123456, 500 ticks por partida, troca de lados e trilhas vermelhas visíveis. A gravação vai do tick 0 até o placar final. O recorte vai do placar até a linha do tick e é calculado a partir da posição dos elementos da página. O vídeo é acelerado 1,8 vez e convertido em GIF de 600 px, 8 quadros por segundo e 96 cores, com cerca de 4 a 5 MB.
+
+Para mudar a gravação, passe opções depois de `--`, por exemplo `npm.cmd run demo:record -- --view 2d --width 720`. As opções são `--view` (`3d` ou `2d`), `--terrain` (`passages` ou `plain`), `--red`, `--blue`, `--seed`, `--ticks`, `--speed`, `--trails`, `--fast`, `--fps`, `--width`, `--colors` e `--out`. Mantenha o GIF abaixo de 5 MB para o README carregar rápido. A vista 2D gera arquivos maiores. Sem ffmpeg, o script informa onde está o vídeo bruto e o comando de conversão.
+
 ## Fase 11 — Visualização 3D
 
 Com o servidor em execução, abra [Vista 3D](http://127.0.0.1:5180/viewer3d.html) pelo monitor ou escolha **Ver em 3D** no histórico. Use um navegador com WebGL 2. O [guia da Fase 11](docs/FASE-11.md) reúne controles, imagens, testes e limites das camadas de observação.
