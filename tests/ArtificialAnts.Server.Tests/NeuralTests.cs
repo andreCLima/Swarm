@@ -11,6 +11,8 @@ namespace ArtificialAnts.Server.Tests;
 
 public class NeuralTests
 {
+    private const float ReferenceWeightTolerance = 1e-4f;
+
     private static readonly ExperimentConfig Config = ExperimentConfig.Parse(
         File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "exp-003.json")));
 
@@ -34,7 +36,15 @@ public class NeuralTests
         var result = Train();
         Assert.True(result.FinalLoss < result.InitialLoss);
         Assert.True(result.Accuracy >= .95);
-        Assert.Equal(Config.Neural!.Weights.ToArray(), result.Model.Weights.ToArray());
+        // No mesmo ambiente, o treino se repete bit a bit.
+        Assert.Equal(result.Model.Weights.ToArray(), Train().Model.Weights.ToArray());
+        // Os pesos de referência foram gerados no Windows. Em outro sistema, MathF.Exp
+        // pode diferir no último bit, então a comparação usa a tolerância documentada no ADR-005.
+        var expected = Config.Neural!.Weights;
+        var actual = result.Model.Weights;
+        Assert.Equal(expected.Length, actual.Length);
+        var maxDifference = expected.Zip(actual, (e, a) => Math.Abs(e - a)).Max();
+        Assert.True(maxDifference <= ReferenceWeightTolerance, $"Maior diferença: {maxDifference:E3}");
         Assert.Equal(Config.Hash, ExperimentConfig.Parse(Config.CanonicalJson).Hash);
     }
 
