@@ -12,9 +12,9 @@
 
 [Começar](#como-rodar) · [Primeira disputa](#primeira-disputa) · [Manual em PDF](tools/ArtificialAnts.Server/wwwroot/manual/Swarm-v1.pdf) · [Guia técnico](GUIA-TECNICO.md)
 
-<img src="docs/arena3d.png" width="850" alt="Dois formigueiros vistos em 3D. As formigas vermelhas e azuis cruzam passagens entre rochas para alcançar o centro do mapa.">
+<img src="docs/demo-arena.gif" width="600" alt="Animação da arena em 3D. Formigas vermelhas e azuis saem dos ninhos, atravessam as passagens entre as rochas e formam trilhas até o alimento no centro. O placar sobe até o fim da segunda partida, quando as estratégias trocam de lado e o resultado fica 198 a 161.">
 
-*Mapa Passagens · 500 formigas de cada lado · Visualização 3D da simulação*
+*Mapa Passagens · Regras × Híbrido com troca de lados · semente 123456 · 500 formigas de cada lado · vídeo acelerado*
 
 </div>
 
@@ -54,9 +54,11 @@ O modo 3D usa WebGL 2. A vista 2D também funciona em navegadores sem esse recur
 > A arena mantém o placar em memória. Use **Baixar resultados** antes de iniciar outra competição ou desligar o servidor. O histórico do modo individual fica separado.
 
 <details>
-<summary><strong>Ver a arena 2D e o placar desse experimento</strong></summary>
+<summary><strong>Ver a arena 2D, a vista 3D e o placar desse experimento</strong></summary>
 
 ![Mapa com trilhas de alimento, posições dos dois ninhos e placar das partidas de ida e volta](docs/arena.png)
+
+![Dois formigueiros vistos em 3D. As formigas vermelhas e azuis cruzam passagens entre rochas para alcançar o centro do mapa.](docs/arena3d.png)
 
 </details>
 
