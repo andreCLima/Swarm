@@ -27,6 +27,10 @@ A política da Fase 6 rotula combinações sintéticas de estágio, energia, pos
 
 O esquema 4 inclui pesos, versão, largura, semente de treino, épocas e coeficientes de recompensa. O hash do cenário inclui o modelo. Snapshots guardam o cenário completo. Os esquemas anteriores continuam válidos. A medição do tempo de inferência usa o relógio apenas no Runtime e fica fora do estado determinístico.
 
+### Tolerância entre sistemas
+
+No mesmo ambiente, o treino se repete bit a bit. Os pesos de referência do EXP-003 foram gerados no Windows. Em outro sistema, `MathF.Exp` usa a biblioteca matemática local e pode diferir no último bit. No Linux, a diferença observada fica perto de 1e-7. A comparação com os pesos gravados aceita diferença absoluta de até 1e-4 por peso. A repetição no mesmo ambiente continua exata.
+
 ## Recompensa observada
 
 Cada agente presente no início do passo recebe +10 por coleta efetiva, +20 por entrega, −10 por morte e −0,1 por unidade de energia debitada. Os coeficientes constam no manifesto e podem ser ajustados em Reward no esquema 4. Uma disputa perdida não gera prêmio. O campo Done indica morte. Os quadros salvos guardam intenções e recompensas individuais. As métricas registram média e variância populacional do tick.
